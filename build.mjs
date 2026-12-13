@@ -1,5 +1,5 @@
 // Build the standalone page, keeping the large original and progress keys intact.
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 let html = readFileSync('index.html','utf8');
 function replaceOnce(anchor, value) {
   if (html.indexOf(anchor)<0 || html.indexOf(anchor)!==html.lastIndexOf(anchor))
@@ -7,10 +7,27 @@ function replaceOnce(anchor, value) {
   html=html.replace(anchor,()=>value);
 }
 const archive=JSON.parse(readFileSync('archive.json','utf8'));
+import { gunzipSync } from 'node:zlib';
+const work=readFileSync('practice.js','utf8');
+const packs=readdirSync('.').filter(f=>/^cards-\d+\.gz$/.test(f));
+mkdirSync('dist/sheets',{recursive:true});
+const ids=new Set();
+for(const pack of packs){
+  for(const [code,data] of Object.entries(JSON.parse(gunzipSync(readFileSync(pack))))){
+    if(ids.has(code)||!archive.practical.some(row=>row[3]===code)||!data.pages.length||!data.keys.length)throw Error(code);
+    ids.add(code);
+    writeFileSync('dist/sheets/'+code+'.js','window.sheetReady('+JSON.stringify(code)+','+JSON.stringify(data)+');');
+  }
+}
+if(ids.size!==archive.practical.length)throw Error('Missing sheets: '+ids.size);
+replaceOnce('function jpegPDF(frames){','window.practicePDF=jpegPDF;function jpegPDF(frames){');
+replaceOnce(' IX=A}'," for(const r of window.practiceIndex)add('p','solve-'+r[3],r[3],r[1]+' '+r[0]+' '+r[3].replace(/[^a-z0-9]/gi,''),'Wypełnij arkusz praktyczny'); IX=A}");
+replaceOnce(" if(/^uqc", " if(id.startsWith('solve-')){window.openPractice(id.slice(6));return}\n if(/^uqc");
+replaceOnce('</body>', '<script>'+work+'</script></body>');
 const anchor='function inScope(id){';
 replaceOnce(anchor,'('+install.toString()+')('+JSON.stringify(archive)+');\n'+anchor);
 replaceOnce("if(!stand)s.push('<a href=\"#ark-","if(!stand&&by('ark-'+id))s.push('<a href=\"#ark-");
-replaceOnce('</head>', '<style>'+readFileSync('exams.css','utf8')+'</style></head>');
+replaceOnce('</head>', '<style>'+readFileSync('exams.css','utf8')+readFileSync('practice.css','utf8')+'</style></head>');
 mkdirSync('dist',{recursive:true});
 writeFileSync('dist/index.html',html);
 
@@ -51,12 +68,13 @@ function install({practical:archive,written}){
   };
   by('praktyczny').querySelector('.pc-filter').insertAdjacentHTML('afterend',
     '<details class="exArchive" id="exArchive"><summary>Starsze kwalifikacje · archiwum sesji ('+archive.length+')</summary>'+
-    '<p>Materiały dodatkowe poza FRK.04. Wybierz kwalifikację i sesję, aby otworzyć dostępne pliki w serwisie Arkusze.pl. Wymagany internet.</p>'+
+    '<p>Wybierz kod, aby wypełnić arkusz w aplikacji. Zapis na tym urządzeniu. Do wczytania arkusza potrzebny jest internet.</p>'+
     groups.slice(1).map(g=>{
       const rows=archive.filter(a=>a[0]===g);
       return '<details><summary>'+g+' ('+rows.length+')</summary><div>'+rows.map(([,date,url,code])=>
-        '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+'<b>'+esc(code)+'</b><br>'+esc(date)+' ↗</a>').join('')+'</div></details>';
+        '<a href="#solve-'+esc(code)+'" data-solve="'+esc(code)+'">'+'<b>'+esc(code)+'</b><br>'+esc(date)+' · Wypełnij</a>').join('')+'</div></details>';
     }).join('')+'</details>');
+  window.practiceIndex=archive;
   const panel=by('exArchive');
   function filterArchive(){
     const term=searchText(by('examfilter').value);
@@ -65,7 +83,7 @@ function install({practical:archive,written}){
     for(const section of panel.querySelectorAll('details')){
       let hits=0;
       for(const a of section.querySelectorAll('a')){
-        a.hidden=!words.every(w=>searchText(a.textContent).includes(w));
+        a.hidden=!words.every(w=>searchText(a.textContent+' '+a.dataset.solve.replace(/[^a-z0-9]/gi,'')).includes(w));
         if(!a.hidden)hits++;
       }
       section.querySelector('summary').textContent=section.querySelector('summary').textContent.split(' ')[0]+' ('+hits+')';

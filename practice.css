@@ -34,3 +34,42 @@ body:has(#workbook[open]){overflow:hidden}
 }
 #workbook .wbUnder select{width:auto;min-width:0;max-width:45%;padding-right:22px}
 #workbook .wbWarning{padding:10px;color:#8b3610}
+#workbook .wbPeek,#entryBox .wbPeek{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#09684d;color:white;border:1px solid #09684d}
+#workbook .wbPeek[aria-pressed=true],#entryBox .wbPeek:active{background:#e2fff0;color:#095743}
+#workbook .wbExample,#entryBox .wbExample{background:#f1fff8;color:#104b37;line-height:1.55;padding:14px;overflow:auto;overscroll-behavior:contain;white-space:pre-line;font-size:16px;text-align:left;overflow-wrap:anywhere}
+#workbook .wbExample{flex:1 1 0;min-height:0}
+#workbook:has(.wbExample:not([hidden])) .wbContent{display:none}
+.wbExample ol{padding-left:24px;margin:10px 0}
+.wbExample li{margin-bottom:10px}
+#entryBox .wbExample{position:absolute;inset:0 0 106px;max-height:calc(100% - 106px)}
+#entryBox .wbPeek{position:relative;z-index:2}
+#workbook .wbBreak{flex-basis:100%;height:0;display:none}
+#workbook .wbUnder .wbPeek{order:1}
+#workbook .wbUnder .wbLock{order:2}
+#workbook .wbUnder [data-do=key]{order:3}
+#workbook .wbUnder [data-do=pdf]{order:4}
+@media(max-width:600px){#workbook .wbUnder{gap:3px}#workbook .wbUnder button{font-size:12px;padding:6px;min-height:35px}}
+#workbook.comparing .wbContent{display:none}
+#workbook .wbCompare{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:5px}
+#workbook .wbCompare section{overflow:auto;min-width:0;overscroll-behavior:contain;padding:10px;background:white;color:#193e79;white-space:pre-line;overflow-wrap:anywhere}
+#workbook .wbCompare section+section{background:#e8faf1;color:#095742}
+#workbook .wbCompare canvas{display:block;max-width:none;margin:8px 0}
+#workbook .wbCompare section>b{position:sticky;top:-10px;background:inherit;display:block;padding:6px 0}
+#workbook .wbCompare li{margin:8px 0}
+#workbook .wbCompare ol{padding-left:22px}
+#workbook .wbPair{border-top:1px solid #afdbce;padding:10px 0}
+#workbook .wbPair p{margin:4px 0 10px}
+#workbook .wbPair b:first-child,#workbook .wbPair p:nth-child(2){color:#193e79}
+#workbook [data-do=compare]{order:2}
+#workbook [data-do=pdf]{order:5}
+@media(max-width:680px){
+ #workbook .wbCompare{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+ #workbook .wbUnder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ #workbook .wbUnder select{max-width:100%;width:100%;font-size:12px;padding:4px;grid-column:span 2}
+ #workbook .wbUnder .wbPeek{grid-column:span 2}
+ #workbook .wbUnder [data-do=zoom]{order:3}
+ #workbook .wbUnder [data-do=pdf]{grid-column:span 2}
+ #workbook .wbUnder button{line-height:1.15;padding:4px 2px}
+ #workbook .wbUnder [data-do=key]{grid-column:span 1}
+}
+#workbook [aria-label="Część rozwiązania"]{display:block;width:100%;max-width:100%;margin:8px 0;color:#095742;background:white;font-size:16px}

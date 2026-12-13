@@ -9,6 +9,7 @@ function replaceOnce(anchor, value) {
 const archive=JSON.parse(readFileSync('archive.json','utf8'));
 import { gunzipSync } from 'node:zlib';
 const work=readFileSync('practice.js','utf8');
+const answers=JSON.parse(readFileSync('answers.json','utf8'));
 const packs=readdirSync('.').filter(f=>/^cards-\d+\.gz$/.test(f));
 mkdirSync('dist/sheets',{recursive:true});
 const ids=new Set();
@@ -16,6 +17,8 @@ for(const pack of packs){
   for(const [code,data] of Object.entries(JSON.parse(gunzipSync(readFileSync(pack))))){
     if(ids.has(code)||!archive.practical.some(row=>row[3]===code)||!data.pages.length||!data.keys.length)throw Error(code);
     ids.add(code);
+    data.example=answers[code];
+    if(!data.example?.sections?.length||data.example.sections.some(s=>!s[1].length))throw Error('Missing example '+code);
     writeFileSync('dist/sheets/'+code+'.js','window.sheetReady('+JSON.stringify(code)+','+JSON.stringify(data)+');');
   }
 }

@@ -6,6 +6,16 @@ function replaceOnce(anchor, value) {
     throw Error('Unexpected page structure: '+anchor);
   html=html.replace(anchor,()=>value);
 }
+import {reviseModels,studyMap,writtenSources} from './review.mjs';
+function embedded(id){
+ const start=html.indexOf('id="'+id+'">');
+ if(start<0)throw Error(id);
+ const left=html.indexOf('>',start)+1,right=html.indexOf('</script>',left);
+ return {left,right,data:JSON.parse(html.slice(left,right))};
+}
+const native=embedded('trio-practical-data');
+reviseModels(native.data);
+html=html.slice(0,native.left)+JSON.stringify(native.data)+html.slice(native.right);
 const archive=JSON.parse(readFileSync('archive.json','utf8'));
 archive.topics={
   "e262SG": "Cellulit",
@@ -165,12 +175,25 @@ replaceOnce("const sug=l.length>400?", "const sug=matched.length||l.length>400?"
 replaceOnce("T=setTimeout(draw,120)", "if(window.exactExam(Q.value))draw();else T=setTimeout(draw,120)");
 replaceOnce('jump();setTimeout(()=>light(id,ws),260)',"jump();if(!id.startsWith('ark-'))setTimeout(()=>light(id,ws),260)");
 const glossary=JSON.parse(readFileSync('terms.json','utf8'));
+glossary.studyMap=studyMap(archive.topics);
+for(const {sources} of Object.values(glossary.studyMap)){
+ for(const id of sources)if(!html.includes('id="'+id+'"'))throw Error('Missing course material '+id);
+}
+const written=embedded('train-data').data;
+const referenced=new Set();
+for(const [id,paper] of Object.entries(written)){
+ for(const q of paper.q){
+  if(!/^[A-D]$/.test(q.key)||q.opts.length!==4||q.exp.length!==4)throw Error('Incomplete question '+id+' '+q.n);
+  for(const source of writtenSources(q.stem))referenced.add(source);
+ }
+}
+for(const source of referenced)if(!html.includes('id="'+source+'"'))throw Error(source);
 if(Object.keys(archive.topics).some(k=>!glossary.ids[k]?.flat().length))throw Error('Missing glossary');
 const explain='<button type="button" data-explain>Co to znaczy?</button>';
 const nav='class="t-pagesel" data-page></select></label>';
 replaceOnce(nav,nav+`'+(written?"":${JSON.stringify(explain)})+'`);
 replaceOnce("el.querySelector('.uqbody').innerHTML=o;", "el.querySelector('.uqbody').innerHTML="+JSON.stringify(explain)+"+o;");
-replaceOnce('</body>', '<script>('+installGlossary.toString()+')('+JSON.stringify(glossary)+');'+work+'</script></body>');
+replaceOnce('</body>', '<script>('+installGlossary.toString()+')('+JSON.stringify(glossary)+','+writtenSources.toString()+');'+work+'</script></body>');
 const anchor='function inScope(id){';
 replaceOnce(anchor,'('+install.toString()+')('+JSON.stringify(archive)+');\n'+anchor);
 replaceOnce("if(!stand)s.push('<a href=\"#ark-","if(!stand&&by('ark-'+id))s.push('<a href=\"#ark-");
@@ -397,7 +420,7 @@ function install({practical:archive,written,topics}){
   };
 }
 
-function installGlossary({terms,ids}){
+function installGlossary({terms,ids,studyMap},writtenSources){
  const vocab=JSON.parse(document.getElementById('uq-vocabulary').textContent).d;
  const fold=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const entries=terms.map(([name,def,aliases],i)=>{
@@ -413,17 +436,56 @@ function installGlossary({terms,ids}){
  const dialog=document.createElement('dialog');
  dialog.id='paperGlossary';
  dialog.setAttribute('aria-label','Objaśnienia pojęć');
- dialog.innerHTML='<header><b>Co to znaczy?</b><button type="button">Zamknij</button></header><div class="termTools"><label>Szukaj w całym słowniczku<input type="search" placeholder="np. hamamelisu, cynk, arbutyna"></label><div><button type="button" data-local></button><button type="button" data-full>Cały arkusz</button></div></div><div class="termRows"></div><footer>Opracowanie do nauki na podstawie słownika aplikacji i zasad oceniania CKE. Działanie zależy od postaci i stężenia składnika. <a href="https://cosmileeurope.eu/pl/" target="_blank" rel="noopener">Baza składników COSMILE</a></footer>';
+ dialog.innerHTML='<header><b>Co to znaczy?</b><button type="button">Zamknij</button></header><div class="termTools"><label>Szukaj w całym słowniczku<input type="search" placeholder="np. hamamelisu, cynk, arbutyna"></label><div><button type="button" data-local></button><button type="button" data-full>Cały arkusz</button><button type="button" data-lessons>Z zajęć</button></div></div><div class="termRows"></div><footer>Opracowanie do nauki na podstawie słownika aplikacji i zasad oceniania CKE. Działanie zależy od postaci i stężenia składnika. <a href="https://cosmileeurope.eu/pl/" target="_blank" rel="noopener">Baza składników COSMILE</a></footer>';
  document.body.append(dialog);
  const input=dialog.querySelector('input'),local=dialog.querySelector('[data-local]'),full=dialog.querySelector('[data-full]'),rows=dialog.querySelector('.termRows');
  dialog.querySelector('header button').onclick=()=>dialog.close();
+ let study;
+ const lessons=dialog.querySelector('[data-lessons]');
+ function courseView(){
+  const lead=document.createElement('article');
+  const label=document.createElement('b'),body=document.createElement('p');
+  label.textContent='Na co zwrócić uwagę';
+  body.textContent=study.note||'Wybierz fragment do powtórki. Sprawdź obszar zabiegu, cel i dostępne preparaty. Przy każdym zaznaczonym przyborze wskaż, w którym kroku go użyjesz.';
+  lead.append(label,body);
+  const hint=document.createElement('p');
+  hint.textContent='Poniżej znajdziesz materiały z aplikacji. Czasy i produkty z przykładów porównaj z poleceniem i kluczem danego arkusza.';
+  lead.append(hint);rows.append(lead);
+  for(const id of study.sources){
+   const src=document.getElementById(id);
+   if(!src)continue;
+   const box=document.createElement('details'),head=document.createElement('summary');
+   head.textContent=src.dataset.title||src.querySelector('h3,h2').textContent;
+   box.append(head);
+   box.ontoggle=()=>{
+    if(!box.open||box.children.length>1)return;
+    const refs=[...src.querySelectorAll('.xlinks a')].map(a=>a.textContent);
+    if(refs.length){
+     const ref=document.createElement('small');ref.textContent=refs.join(' · ');box.append(ref);
+    }
+    const seen=new Set();
+    for(const node of src.querySelectorAll('h3,h4,p,li,tr,.pzs summary')){
+     if(node.closest('nav,.crumb,figure')||node.querySelector('p,li,tr'))continue;
+     const text=(node.matches('li,tr')&&node.children.length>1?
+      Array.from(node.childNodes,n=>n.textContent.trim()).filter(Boolean).join(' · '):node.textContent).trim();
+     if(!text||text===head.textContent||seen.has(text))continue;
+     seen.add(text);
+     const line=document.createElement(node.matches('h3,h4,thead tr,summary')?'b':'p');
+     line.textContent=text;box.append(line);
+    }
+   };
+   rows.append(box);
+  }
+  rows.scrollTop=0;
+ }
  let nearby=[],whole=[],section;
  function display(){
   const q=fold(input.value);
   const relevant=section===local?nearby:whole;
   const options=q?alpha.filter(e=>e.keys.some(k=>k.includes(q)||(k.length>=4&&q.startsWith(k)&&q.length<=k.length+4))):relevant.map(i=>entries[i]);
-  for(const b of [local,full])b.setAttribute('aria-pressed',String(!q&&section===b));
+  for(const b of [local,full,lessons])b.setAttribute('aria-pressed',String(!q&&section===b));
   rows.replaceChildren();
+  if(!q&&section===lessons)return courseView();
   if(!options.length)rows.textContent=q?'Nie znaleziono hasła. Wpisz początek nazwy.':'Nie rozpoznano pojęć w tym miejscu. Wpisz nazwę powyżej.';
   for(const e of options){
    const el=document.createElement('article'),title=document.createElement('b'),body=document.createElement('p');
@@ -432,8 +494,10 @@ function installGlossary({terms,ids}){
   rows.scrollTop=0;
  }
  input.oninput=display;
- for(const b of [local,full])b.onclick=()=>{section=b;input.value='';display()};
- window.paperTerms=(id,page,text)=>{
+ for(const b of [local,full,lessons])b.onclick=()=>{section=b;input.value='';display()};
+ window.paperTerms=(id,page,text,stem)=>{
+  study=studyMap[id]||{sources:writtenSources(stem||text||''),note:'Porównaj treść pytania z materiałami poniżej. Są dobrane według słów w pytaniu.'};
+  lessons.hidden=!study.sources.length;
   nearby=text?byText(text):ids[id]?.[page-1]||[];
   whole=all(id);
   local.textContent=text?'Pytanie':'Strona '+page;
@@ -449,7 +513,7 @@ function installGlossary({terms,ids}){
   const test=btn.closest('fieldset,.uqcard');
   if(test){
     const fields=test.querySelectorAll('legend,.uqtitle,.uqopt b,label');
-    window.paperTerms('',0,Array.from(fields,n=>n.textContent).join(' ')||test.innerText);
+    window.paperTerms('',0,Array.from(fields,n=>n.textContent).join(' ')||test.innerText,test.querySelector('legend,.uqtitle')?.textContent);
   }else{
     const panel=btn.closest('[data-exam]');
     window.paperTerms(panel.dataset.exam,+panel.querySelector('[data-page]').value);

@@ -58,3 +58,9 @@ body:has(#exDialog[open]){overflow:hidden}
  #sheetlist .pc-row .pc-pdf{font-size:12px;padding:8px!important}
  #sheetlist .pc-row a strong{font-size:15px}
 }
+#paperGlossary .termTools div{gap:4px;flex-wrap:wrap}
+#paperGlossary .termTools button{font-size:13px;padding:8px}
+#paperGlossary .termRows details{background:white;border:1px solid #dcd0ee;border-radius:12px;padding:10px 12px;margin:6px 0}
+#paperGlossary .termRows summary{cursor:pointer;color:#54377d;font-weight:700}
+#paperGlossary .termRows details b{display:block;color:#12654f;margin-top:12px}
+#paperGlossary .termRows details p{margin:8px 0;line-height:1.45}

@@ -1,0 +1,28 @@
+.exBox,.exArchive{background:#f5f2fb;color:#312648;padding:14px;border:1px solid #dcd4ed;border-radius:16px;margin:12px 0}
+.exBox{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.exBox label{flex:1 1 270px;min-width:0;font-weight:700}
+.exBox select{display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;background:white;color:#312648;padding:10px;border:1px solid #bfb4d8;border-radius:10px}
+.exBox small{flex-basis:100%;line-height:1.45}
+.exBox button,#exDialog button{background:#563d83;color:white;padding:11px 16px;border:0;border-radius:11px;cursor:pointer;font:inherit;font-weight:650}
+.exArchive summary,#exDialog summary{cursor:pointer;font-weight:650;padding:6px}
+.exArchive details div{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:6px}
+.exArchive a,#exDialog a{padding:8px;color:#51367b;text-decoration:underline}
+#exDialog{width:min(720px,96vw);max-width:96vw;max-height:92dvh;background:white;color:#262138;border:none;border-radius:18px;padding:0 16px;box-sizing:border-box;font:16px/1.5 system-ui;overscroll-behavior:contain}
+body:has(#exDialog[open]){overflow:hidden}
+#exDialog::backdrop{background:#201631a8}
+#exDialog header,#exDialog footer{position:sticky;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:2;background:white;padding:10px 0;font-size:14px}
+#exDialog header{top:0;border-bottom:1px solid #dedbe7}
+#exDialog footer{bottom:0;border-top:1px solid #dedbe7}
+#exDialog fieldset{margin:24px 0;min-width:0;border:none;padding:0;scroll-margin:110px}
+#exDialog legend{font-weight:700;padding:0;overflow-wrap:anywhere}
+#exDialog label{display:flex;align-items:start;gap:10px;background:#f6f5fa;padding:12px;margin:6px 0;border-radius:10px;cursor:pointer;overflow-wrap:anywhere}
+#exDialog input{flex:none;width:18px;height:18px;accent-color:#563d83}
+#exDialog label:has(input:checked){box-shadow:inset 0 0 0 2px #6b4c98}
+#exDialog .good{background:#d7f4e3}
+#exDialog .bad{background:#ffe0e4}
+#exDialog img,#exDialog video{display:block;max-width:100%;height:auto}
+.exBox input{display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;background:white;color:#312648;padding:10px;border:1px solid #bfb4d8;border-radius:10px;box-sizing:border-box}
+.exArchive details div{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.exArchive a{background:#fff;border-radius:8px;line-height:1.55}
+.exArchive [hidden],.exArchive[hidden]{display:none!important}
+.exBox button:disabled{opacity:.55}

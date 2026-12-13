@@ -386,7 +386,7 @@ async function showPage(keepComparison=false,keepExample=false){
  const sel=$('.wbUnder select'),canvas=$('.wbPaper');
  sel.replaceChildren(...pages.map((_,i)=>new Option((isKey?'Klucz ':'Strona ')+(i+1)+' / '+pages.length,i)));sel.value=number;
  $('[data-do=prev]').disabled=!number;$('[data-do=next]').disabled=number===pages.length-1;
- $('.wbTools').hidden=isKey;$('.wbHelp').hidden=isKey;$('.wbWarning').hidden=true;
+ $('.wbGloss').hidden=isKey;$('.wbTools').hidden=isKey;$('.wbHelp').hidden=isKey;$('.wbWarning').hidden=true;
  $('[data-do=key]').textContent=isKey?'Wróć do odpowiedzi':'Klucz CKE';
  canvas.style.cursor=isKey?'default':'crosshair';canvas.style.width=zoom+'%';
  canvas.style.touchAction=!isKey&&tool==='pen'?'none':'pan-x pan-y pinch-zoom';
@@ -429,7 +429,7 @@ async function pdf(btn){
 }
 function start(){
  comparing=false;modal.classList.remove('comparing');
- modal.innerHTML='<div class="wbBar wbTop"><b>'+code+'</b><small class="wbStatus">Zapis lokalny</small><button data-do="close">Zamknij</button></div>'+
+ modal.innerHTML='<div class="wbBar wbTop"><b>'+code+'</b><small class="wbStatus">Zapis lokalny</small><button class="wbGloss" data-do="terms">Co to znaczy?</button><button data-do="close">Zamknij</button></div>'+
  '<div class="wbBar wbTools">'+Object.entries({auto:'Auto',x:'X',text:'Tekst',free:'Wstaw',pen:'Rysuj',erase:'Gumka'}).map(([v,t])=>'<button data-tool="'+v+'">'+t+'</button>').join('')+'<button data-do="undo">Cofnij wpis</button></div>'+
  '<div class="wbPlan" hidden><button data-do="plan">Regułki i cały plan</button><small></small></div><div class="wbContent"><p class="wbHelp"></p><p class="wbWarning" hidden>Tekst wychodzi poza pole. Skróć go lub użyj dodatkowej odpowiedzi pod stroną.</p>'+
  '<canvas class="wbPaper" aria-label="Strona arkusza"></canvas><div class="wbKey"></div>'+
@@ -458,6 +458,7 @@ function start(){
 modal.onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.classList.contains('wbPeek'))return;
+ if(b.dataset.do==='terms')return window.paperTerms(code,state.page+1);
  if(b.dataset.do==='plan')return showPlan();
  if(b.dataset.do==='lock'){if(comparing)comparison(false);locked=!locked;displayExample(locked);return}
  if(b.dataset.do!=='zoom')stopPeek();

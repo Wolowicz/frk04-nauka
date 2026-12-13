@@ -164,7 +164,13 @@ replaceOnce(" if(/^uqc", ` if(id.startsWith('solve-')){window.openPractice(id.sl
 replaceOnce("const sug=l.length>400?", "const sug=matched.length||l.length>400?");
 replaceOnce("T=setTimeout(draw,120)", "if(window.exactExam(Q.value))draw();else T=setTimeout(draw,120)");
 replaceOnce('jump();setTimeout(()=>light(id,ws),260)',"jump();if(!id.startsWith('ark-'))setTimeout(()=>light(id,ws),260)");
-replaceOnce('</body>', '<script>'+work+'</script></body>');
+const glossary=JSON.parse(readFileSync('terms.json','utf8'));
+if(Object.keys(archive.topics).some(k=>!glossary.ids[k]?.flat().length))throw Error('Missing glossary');
+const explain='<button type="button" data-explain>Co to znaczy?</button>';
+const nav='class="t-pagesel" data-page></select></label>';
+replaceOnce(nav,nav+`'+(written?"":${JSON.stringify(explain)})+'`);
+replaceOnce("el.querySelector('.uqbody').innerHTML=o;", "el.querySelector('.uqbody').innerHTML="+JSON.stringify(explain)+"+o;");
+replaceOnce('</body>', '<script>('+installGlossary.toString()+')('+JSON.stringify(glossary)+');'+work+'</script></body>');
 const anchor='function inScope(id){';
 replaceOnce(anchor,'('+install.toString()+')('+JSON.stringify(archive)+');\n'+anchor);
 replaceOnce("if(!stand)s.push('<a href=\"#ark-","if(!stand&&by('ark-'+id))s.push('<a href=\"#ark-");
@@ -183,10 +189,16 @@ function install({practical:archive,written,topics}){
   const group=id=>id.includes('-')?meta[id].t.split('-')[0]:'FRK.04';
   const options=ids=>ids.map(id=>'<option value="'+esc(id)+'">'+esc(meta[id].t)+'</option>').join('');
   const groups=['FRK.04','AU.61','AU.62','A.61','A.62'];
-  const ids=Object.keys(meta);
+  function chronological(a,b,direction=-1){
+    const key=v=>{const m=v?.match(/-(\d\d)\.(\d\d)(?:-|$)/);return m?Number(m[1]+m[2]):null};
+    const x=key(a),y=key(b);
+    if(x===null||y===null)return Number(x===null)-Number(y===null);
+    return direction*(x-y)||groups.indexOf(a.split('-')[0])-groups.indexOf(b.split('-')[0]);
+  }
+  const ids=Object.keys(meta).sort((a,b)=>chronological(written[a],written[b]));
   root.querySelector('.uqhead').insertAdjacentHTML('afterend',
     '<div class="exBox"><label>Znajdź arkusz<input id="exSearch" type="search" placeholder="Kod lub sesja"></label><label>Cały arkusz pisemny<select id="exPick">'+
-    groups.map(g=>'<optgroup label="'+g+'">'+options(ids.filter(id=>group(id)===g))+'</optgroup>').join('')+
+    options(ids)+
     '</select></label><button id="exOpen">Rozwiąż arkusz</button><small id="exNote"></small></div>');
   const picker=by('exPick');
   const note=id=>({
@@ -210,7 +222,7 @@ function install({practical:archive,written,topics}){
     }
     const found=window.matchExams(e.target.value);
     const list=ids.filter(id=>found.has('written-'+id));
-    picker.innerHTML=groups.map(g=>{const part=list.filter(id=>group(id)===g);return part.length?'<optgroup label="'+g+'">'+options(part)+'</optgroup>':''}).join('');
+    picker.innerHTML=options(list);
     by('exOpen').disabled=!list.length;
     if(list.length)refresh();
     else by('exNote').textContent='Brak arkusza pisemnego. Sprawdź kod lub wybierz zakładkę Arkusze dla części praktycznej.';
@@ -238,7 +250,7 @@ function install({practical:archive,written,topics}){
     row.innerHTML='<a href="#solve-'+esc(code)+'" data-solve="'+esc(code)+'"><span>'+esc(date)+'</span><strong>Wypełnij arkusz</strong></a>';
     addSheet(topic,{code,label:date,title:topic,row});
   }
-  by('praktyczny').querySelector('.pc-head p').textContent='Każdy temat występuje raz. Wybierz kod z listy pod tematem, a następnie otwórz arkusz. Możesz też wyszukać go po kodzie lub sesji.';
+  by('praktyczny').querySelector('.pc-head p').textContent='Dotknij kodu, żeby wypełnić arkusz. Możesz wyszukać kod, termin lub temat i wybrać kwalifikację.';
   const normalize=v=>searchText(v).replace(/ł/g,'l').replace(/cel+ulit/g,'cellulit');
   const compact=v=>normalize(v).replace(/[^a-z0-9]/g,'');
   const catalog=window.examCatalog=new Map();
@@ -278,51 +290,37 @@ function install({practical:archive,written,topics}){
       if(e.key==='Enter'&&hit){e.preventDefault();launch(hit)}
     });
   }
-  const total=[...buckets.values()].flat().length;
-  list.replaceChildren();
+  const papers=[...catalog.values()].filter(r=>r.type==='p');
+  const controls=document.createElement('div');
+  controls.className='paperFilters';
+  controls.innerHTML='<label>Kwalifikacja<select id="paperGroup"><option value="">Wszystkie</option>'+groups.map(g=>'<option>'+g+'</option>').join('')+'<option>Przykłady CKE</option></select></label><label>Kolejność<select id="paperOrder"><option value="-1">Od najnowszych</option><option value="1">Od najstarszych</option></select></label>';
+  list.before(controls);
+  const qualification=by('paperGroup'),order=by('paperOrder');
+  for(const item of papers){
+    const {row,code,label,title}=item;
+    item.group=code.includes('-')?code.split('-')[0]:'Przykłady CKE';
+    const a=row.querySelector('a');
+    a.querySelector('strong').textContent=code;
+    const date=label.split(' · ')[0].split(' • ')[0];
+    a.replaceChildren(a.querySelector('strong'));
+    a.insertAdjacentHTML('beforeend','<span>'+esc([date===code?'':date,title].filter(Boolean).join(' · '))+'</span>');
+    a.title='Wypełnij arkusz '+code;
+    if(code===shared){
+      const alt=document.createElement('a');
+      alt.href='#solve-'+shared;alt.dataset.solve=shared;alt.textContent='Wersja archiwalna';alt.className='archiveVariant';
+      row.append(alt);
+    }
+  }
   function filterTopics(){
     const found=window.matchExams(field.value);
-    let count=0;
-    for(const [topic,items] of buckets){
-      const matches=items.filter(item=>found.has(item.id));
-      const block=items.block;
-      block.hidden=!matches.length;
-      if(!matches.length)continue;
-      count+=matches.length;
-      const select=block.querySelector('select'),prior=select.value;
-      select.replaceChildren(...matches.map(({code})=>new Option(code,code,false,code===prior)));
-      select.disabled=matches.length===1;
-      block.querySelector('small').textContent=matches.length===1?'1 arkusz':'Arkusze: '+matches.length;
-      select.onchange=()=>{
-        const item=matches.find(m=>m.code===select.value);
-        const row=item.row;
-        if(!row.dataset.ready){
-          const span=row.querySelector('span');
-          span.textContent=item.label.split(' · ').filter(v=>v!==item.code).join(' · ');
-          if(item.title!==topic){
-            span.textContent+=' · '+item.title;
-            row.querySelector('strong').textContent='Wypełnij arkusz';
-          }
-          if(item.code===shared){
-            const alt=document.createElement('a');
-            alt.href='#solve-'+shared;alt.dataset.solve=shared;alt.textContent='Wersja archiwalna';
-            row.append(alt);
-          }
-          row.dataset.ready='1';
-        }
-        block.lastElementChild.replaceChildren(row);
-      };
-      select.onchange();
-    }
-    by('sheetscount').textContent=count+' z '+total+' arkuszy';
-    by('pc-empty').hidden=!!count;
+    const matches=papers.filter(item=>found.has(item.id)&&(!qualification.value||qualification.value===item.group));
+    matches.sort((a,b)=>chronological(a.code,b.code,Number(order.value)));
+    list.replaceChildren(...matches.map(item=>item.row));
+    by('sheetscount').textContent=matches.length+' z '+papers.length+' arkuszy';
+    by('pc-empty').hidden=!!matches.length;
   }
-  for(const [topic,items] of buckets){
-    const block=items.block=document.createElement('div');
-    block.className='examTopic';
-    block.innerHTML='<label><strong>'+esc(topic)+'</strong><small></small><select aria-label="Wybierz arkusz · '+esc(topic)+'"></select></label><div></div>';
-    list.append(block);
-  }
+  controls.onchange=filterTopics;
+  field.addEventListener('input',()=>{if(window.exactExam(field.value)?.type==='p')qualification.value=''});
   const files=by('praktyczny').querySelector('.pc-guide a[href="#pr-cke"]');
   files.querySelector('b').textContent='Pobierz pliki PDF z CKE';
   files.querySelector('span').textContent='Arkusze i klucze do wydruku';
@@ -330,7 +328,7 @@ function install({practical:archive,written,topics}){
   const links=document.createElement('div');
   links.className='lk';links.append(files);footer.append(links);
   field.addEventListener('input',filterTopics);
-  by('pc-clear').onclick=()=>{field.value='';filterTopics();field.focus()};
+  by('pc-clear').onclick=()=>{field.value='';qualification.value='';filterTopics();field.focus()};
   filterTopics();
   const dlg=document.createElement('dialog');
   dlg.id='exDialog';
@@ -369,7 +367,7 @@ function install({practical:archive,written,topics}){
       (x.u?' <a target="_blank" rel="noopener" href="'+esc(x.u)+'">Źródło</a>':'')+
       qs.map(q=>{
         const a=answers[q.n];
-        return '<fieldset><legend>'+q.n+'. '+esc(q.stem)+'</legend>'+media(id,q.n)+
+        return '<fieldset><legend>'+q.n+'. '+esc(q.stem)+'</legend><button type="button" data-explain>Co to znaczy?</button>'+media(id,q.n)+
           q.opts.map((op,i)=>{
             const l='ABCD'[i],mark=done?(q.key===l?'good':a===l?'bad':''):'';
             return '<label class="'+mark+'"><input type="radio" name="ans'+q.n+'" value="'+l+'" '+(a===l?'checked ':'')+(done?'disabled':'')+'><span>'+l+'. '+esc(op)+'</span></label>';
@@ -397,4 +395,64 @@ function install({practical:archive,written,topics}){
     render();saveAttempt();dlg.scrollTop=0;
     dlg.querySelector('h2, [data-close]')?.focus();
   };
+}
+
+function installGlossary({terms,ids}){
+ const vocab=JSON.parse(document.getElementById('uq-vocabulary').textContent).d;
+ const fold=s=>s.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const entries=terms.map(([name,def,aliases],i)=>{
+  const text=typeof def==='string'?def:vocab[def][1];
+  return {i,name,text,keys:[fold(name),...aliases],aliases};
+ });
+ const alpha=entries.slice().sort((a,b)=>a.name.localeCompare(b.name,'pl'));
+ const all=(id)=>[...new Set((ids[id]||[]).flat())];
+ const byText=text=>{
+  const plain=' '+fold(text)+' ';
+  return entries.filter(e=>e.keys.some(k=>plain.includes(' '+k+' '))||e.aliases.some(k=>plain.includes(' '+k))).map(e=>e.i);
+ };
+ const dialog=document.createElement('dialog');
+ dialog.id='paperGlossary';
+ dialog.setAttribute('aria-label','Objaśnienia pojęć');
+ dialog.innerHTML='<header><b>Co to znaczy?</b><button type="button">Zamknij</button></header><div class="termTools"><label>Szukaj w całym słowniczku<input type="search" placeholder="np. hamamelisu, cynk, arbutyna"></label><div><button type="button" data-local></button><button type="button" data-full>Cały arkusz</button></div></div><div class="termRows"></div><footer>Opracowanie do nauki na podstawie słownika aplikacji i zasad oceniania CKE. Działanie zależy od postaci i stężenia składnika. <a href="https://cosmileeurope.eu/pl/" target="_blank" rel="noopener">Baza składników COSMILE</a></footer>';
+ document.body.append(dialog);
+ const input=dialog.querySelector('input'),local=dialog.querySelector('[data-local]'),full=dialog.querySelector('[data-full]'),rows=dialog.querySelector('.termRows');
+ dialog.querySelector('header button').onclick=()=>dialog.close();
+ let nearby=[],whole=[],section;
+ function display(){
+  const q=fold(input.value);
+  const relevant=section===local?nearby:whole;
+  const options=q?alpha.filter(e=>e.keys.some(k=>k.includes(q)||(k.length>=4&&q.startsWith(k)&&q.length<=k.length+4))):relevant.map(i=>entries[i]);
+  for(const b of [local,full])b.setAttribute('aria-pressed',String(!q&&section===b));
+  rows.replaceChildren();
+  if(!options.length)rows.textContent=q?'Nie znaleziono hasła. Wpisz początek nazwy.':'Nie rozpoznano pojęć w tym miejscu. Wpisz nazwę powyżej.';
+  for(const e of options){
+   const el=document.createElement('article'),title=document.createElement('b'),body=document.createElement('p');
+   title.textContent=e.name;body.textContent=e.text;el.append(title,body);rows.append(el);
+  }
+  rows.scrollTop=0;
+ }
+ input.oninput=display;
+ for(const b of [local,full])b.onclick=()=>{section=b;input.value='';display()};
+ window.paperTerms=(id,page,text)=>{
+  nearby=text?byText(text):ids[id]?.[page-1]||[];
+  whole=all(id);
+  local.textContent=text?'Pytanie':'Strona '+page;
+  full.hidden=!whole.length;
+  local.disabled=!nearby.length;
+  section=nearby.length||!whole.length?local:full;
+  input.value='';display();dialog.showModal();
+ };
+ document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-explain]');
+  if(!btn)return;
+  e.stopPropagation();e.preventDefault();
+  const test=btn.closest('fieldset,.uqcard');
+  if(test){
+    const fields=test.querySelectorAll('legend,.uqtitle,.uqopt b,label');
+    window.paperTerms('',0,Array.from(fields,n=>n.textContent).join(' ')||test.innerText);
+  }else{
+    const panel=btn.closest('[data-exam]');
+    window.paperTerms(panel.dataset.exam,+panel.querySelector('[data-page]').value);
+  }
+ },true);
 }

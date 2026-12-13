@@ -5200,6 +5200,16 @@
    "Cena netto",
    1015,
    []
+  ],
+  [
+   "Miseczki i miska 1,5 l (A.61 i AU.61, czerwiec 2021)",
+   "W tym wzorze w gumowej miseczce mieszamy kaolin z wodą. Maskę kremową z lipą pobieramy szpatułką i nakładamy pędzlem, więc szklana miseczka jest zbędna. Duża miska służy do przygotowania wody do zmywania. CKE nie wskazuje rodzaju miseczki w kryteriach R.3.1–R.3.5.",
+   [
+    "misecz",
+    "miska",
+    "szklana miseczka",
+    "gumowa miseczka"
+   ]
   ]
  ],
  "ids": {
@@ -5719,6 +5729,7 @@
     161
    ],
    [
+    1011,
     326,
     56,
     617,
@@ -6930,6 +6941,7 @@
     161
    ],
    [
+    1011,
     326,
     56,
     617,

@@ -137,8 +137,33 @@ for(const pack of packs){
 }
 if(ids.size!==archive.practical.length)throw Error('Missing sheets: '+ids.size);
 replaceOnce('function jpegPDF(frames){','window.practicePDF=jpegPDF;function jpegPDF(frames){');
-replaceOnce(' IX=A}'," for(const r of window.practiceIndex)if(r[3]!=='AU.61-01-24.06-SG')add('p','solve-'+r[3],r[3],r[4]+' '+r[1]+' '+r[0]+' '+r[3].replace(/[^a-z0-9]/gi,''),'Wypełnij arkusz praktyczny'); IX=A}");
-replaceOnce(" if(/^uqc", " if(id.startsWith('solve-')){window.openPractice(id.slice(6));return}\n if(/^uqc");
+replaceOnce(' IX=A}',` for(const r of window.examCatalog.values()){
+   if(!r.id.startsWith('ark-'))add(r.type,r.id,r.code,r.label+' '+r.title,r.action);
+ }
+ IX=A}`);
+replaceOnce("let px=txt(s,n=>n.matches('article[id],figure.xphoto'));",
+ "let px=id==='pr-cke'||id==='praktyczny'?'':txt(s,n=>n.matches('article[id],figure.xphoto'));");
+replaceOnce('build();const{p,l,part}=find(q);words=p;',`const exact=window.exactExam(q);
+ if(exact){
+   words=null;TB.hidden=true;N.textContent='';
+   R.innerHTML='<a class="gs-r" href="#'+exact.id+'"><b>'+esc(exact.code)+'</b><small>'+esc(exact.action)+'</small><span>'+esc(exact.topic)+'</span></a>';
+   return;
+ }
+ build();
+ const found=find(q),p=found.p;
+ const direct=window.matchExams(q);
+ const matched=IX.filter(r=>direct.has(r.id)).map(r=>{
+   const info=window.examCatalog.get(r.id);
+   return {...r,t:info.code,x:info.label+' · '+info.title,sub:info.action};
+ });
+ const l=matched.concat(found.l.filter(r=>!direct.has(r.id)&&(!matched.length||!['pr-cke','praktyczny'].includes(r.id))));
+ const part=!matched.length&&found.part;words=p;`);
+replaceOnce(" if(/^uqc", ` if(id.startsWith('solve-')){window.openPractice(id.slice(6));return}
+ if(id.startsWith('written-')){window.openWritten(id.slice(8));return}
+ if(/^uqc`);
+replaceOnce("const sug=l.length>400?", "const sug=matched.length||l.length>400?");
+replaceOnce("T=setTimeout(draw,120)", "if(window.exactExam(Q.value))draw();else T=setTimeout(draw,120)");
+replaceOnce('jump();setTimeout(()=>light(id,ws),260)',"jump();if(!id.startsWith('ark-'))setTimeout(()=>light(id,ws),260)");
 replaceOnce('</body>', '<script>'+work+'</script></body>');
 const anchor='function inScope(id){';
 replaceOnce(anchor,'('+install.toString()+')('+JSON.stringify(archive)+');\n'+anchor);
@@ -175,8 +200,16 @@ function install({practical:archive,written,topics}){
   picker.onchange=refresh;
   refresh();
   by('exSearch').oninput=e=>{
-    const words=searchText(e.target.value).split(/\s+/);
-    const list=ids.filter(id=>words.every(w=>searchText(meta[id].t+(written[id]?'':' FRK.04')).includes(w)));
+    const hit=window.exactExam(e.target.value);
+    by('exOpen').textContent=hit?.type==='p'?'Wypełnij arkusz praktyczny':'Rozwiąż arkusz';
+    picker.parentElement.hidden=hit?.type==='p';
+    if(hit?.type==='p'){
+      by('exNote').textContent=hit.code+' · '+hit.topic;
+      by('exOpen').disabled=false;
+      return;
+    }
+    const found=window.matchExams(e.target.value);
+    const list=ids.filter(id=>found.has('written-'+id));
     picker.innerHTML=groups.map(g=>{const part=list.filter(id=>group(id)===g);return part.length?'<optgroup label="'+g+'">'+options(part)+'</optgroup>':''}).join('');
     by('exOpen').disabled=!list.length;
     if(list.length)refresh();
@@ -208,16 +241,50 @@ function install({practical:archive,written,topics}){
   by('praktyczny').querySelector('.pc-head p').textContent='Każdy temat występuje raz. Wybierz kod z listy pod tematem, a następnie otwórz arkusz. Możesz też wyszukać go po kodzie lub sesji.';
   const normalize=v=>searchText(v).replace(/ł/g,'l').replace(/cel+ulit/g,'cellulit');
   const compact=v=>normalize(v).replace(/[^a-z0-9]/g,'');
+  const catalog=window.examCatalog=new Map();
+  for(const [topic,items] of buckets){
+    for(const item of items){
+      item.id=item.row.querySelector('a').hash.slice(1);
+      catalog.set(item.id,{...item,topic,type:'p',action:'Wypełnij arkusz praktyczny'});
+    }
+  }
+  for(const id of ids){
+    const ref='written-'+id;
+    catalog.set(ref,{id:ref,code:written[id]||meta[id].t,label:meta[id].t,title:'Egzamin pisemny',topic:group(id),type:'q',action:'Rozwiąż arkusz pisemny'});
+  }
+  function matchesExam(q,{code,title,topic,label,type}){
+    const query=normalize(q).replace(/[–—−]/g,'-').trim();
+    const clean=compact(query),key=compact(code);
+    if(!query)return true;
+    if(/^(?:au?6[12]|frk04)(?:01|x)\d*(?:sg|sd|ag)?$/.test(clean))return key.startsWith(clean);
+    const text=normalize([code,title,topic,label,key,type==='p'?'praktyczny':'pisemny'].join(' '));
+    return query.split(/\s+/).every(w=>text.includes(w)||w==='arkusz'||(compact(w).length>=3&&key.includes(compact(w))));
+  }
+  const exactCodes=new Map([...catalog.values()].filter(r=>/^(A|AU|FRK)\.\d+-/.test(r.code)).map(r=>[compact(r.code),r]));
+  window.exactExam=q=>exactCodes.get(compact(q));
+  window.matchExams=q=>{
+    const exact=window.exactExam(q);
+    return exact?new Set([exact.id]):new Set([...catalog.values()].filter(r=>matchesExam(q,r)).map(r=>r.id));
+  };
+  const launch=r=>{
+    if(r.type==='q')return window.openWritten(r.id.slice(8));
+    if(r.id.startsWith('solve-'))return window.openPractice(r.code);
+    const link=document.createElement('a');
+    link.href='#'+r.id;list.append(link);link.click();link.remove();
+  };
+  for(const input of [field,by('exSearch')]){
+    input.addEventListener('keydown',e=>{
+      const hit=window.exactExam(input.value);
+      if(e.key==='Enter'&&hit){e.preventDefault();launch(hit)}
+    });
+  }
   const total=[...buckets.values()].flat().length;
   list.replaceChildren();
   function filterTopics(){
-    const words=normalize(field.value).split(/\s+/).filter(Boolean);
+    const found=window.matchExams(field.value);
     let count=0;
     for(const [topic,items] of buckets){
-      const matches=items.filter(({code,label,title})=>{
-        const text=normalize([topic,code,label,title,compact(code)].join(' '));
-        return words.every(w=>text.includes(w));
-      });
+      const matches=items.filter(item=>found.has(item.id));
       const block=items.block;
       block.hidden=!matches.length;
       if(!matches.length)continue;
@@ -256,6 +323,12 @@ function install({practical:archive,written,topics}){
     block.innerHTML='<label><strong>'+esc(topic)+'</strong><small></small><select aria-label="Wybierz arkusz · '+esc(topic)+'"></select></label><div></div>';
     list.append(block);
   }
+  const files=by('praktyczny').querySelector('.pc-guide a[href="#pr-cke"]');
+  files.querySelector('b').textContent='Pobierz pliki PDF z CKE';
+  files.querySelector('span').textContent='Arkusze i klucze do wydruku';
+  const footer=document.createElement('section');footer.className='pc-guide';by('praktyczny').append(footer);
+  const links=document.createElement('div');
+  links.className='lk';links.append(files);footer.append(links);
   field.addEventListener('input',filterTopics);
   by('pc-clear').onclick=()=>{field.value='';filterTopics();field.focus()};
   filterTopics();
@@ -269,8 +342,12 @@ function install({practical:archive,written,topics}){
     catch{dlg.querySelector('output').textContent='Próba nie została zapisana na urządzeniu.'}
   };
   by('exOpen').onclick=()=>{
+    const hit=window.exactExam(by('exSearch').value);
+    if(hit)launch(hit);else window.openWritten(picker.value);
+  };
+  window.openWritten=selected=>{
     if(!loaded)run();
-    id=picker.value;
+    id=selected;
     qs=T[id].q;
     key='frk04-sheet-v1:'+id;
     let prev;
@@ -281,6 +358,8 @@ function install({practical:archive,written,topics}){
     dlg.showModal();
     dlg.scrollTop=0;
   };
+  const requested=window.exactExam(new URLSearchParams(location.search).get('arkusz')||'');
+  if(requested)window.addEventListener('load',()=>launch(requested),{once:true});
   function render(){
     const x=meta[id],score=qs.filter(q=>answers[q.n]===q.key).length;
     dlg.innerHTML='<header><b id="exTitle">'+esc(x.t)+'</b><button data-close>Zamknij</button></header>'+

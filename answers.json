@@ -299,6 +299,38 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Oczyszczenie dekoltu",
+    "Rozprowadzam żel oczyszczający antybakteryjny na dekolcie. Zmywam go chustą kosmetyczną zwilżoną wodą i delikatnie osuszam skórę.",
+    3
+   ],
+   [
+    "Tonizacja",
+    "Przecieram dekolt płatkami z tonikiem normalizującym ze spiruliną.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę dekoltu pod lampą lupą. Oceniam rozmieszczenie zmian i wykluczam przeciwwskazania.",
+    3
+   ],
+   [
+    "Peeling",
+    "Rozprowadzam peeling enzymatyczny pędzelkiem na skórze dekoltu. Po upływie czasu dokładnie zmywam go wodą, osuszam dekolt.",
+    "10 min na skórze"
+   ],
+   [
+    "Maska",
+    "W miseczce mieszam algi mikronizowane z wodą do uzyskania gęstej pasty bez grudek. Na dekolt nakładam wilgotną gazę i rozprowadzam na niej maskę. Zdejmuję ją z gazą, zmywam resztki wodą i osuszam skórę.",
+    "20 min na skórze"
+   ],
+   [
+    "Krem",
+    "Rozprowadzam krem normalizujący na dekolcie i delikatnie go wklepuję.",
+    2
+   ]
   ]
  },
  "A.61-01-25.01-SG": {
@@ -388,6 +420,38 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Oczyszczenie dekoltu",
+    "Rozprowadzam żel oczyszczający antybakteryjny na dekolcie. Zmywam go chustą kosmetyczną zwilżoną wodą i delikatnie osuszam skórę.",
+    3
+   ],
+   [
+    "Tonizacja",
+    "Przecieram dekolt płatkami z tonikiem normalizującym ze spiruliną.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę dekoltu pod lampą lupą. Oceniam rozmieszczenie zmian i wykluczam przeciwwskazania.",
+    3
+   ],
+   [
+    "Peeling",
+    "Rozprowadzam peeling enzymatyczny pędzelkiem na skórze dekoltu. Po upływie czasu dokładnie zmywam go wodą, osuszam dekolt.",
+    "10 min na skórze"
+   ],
+   [
+    "Maska",
+    "W miseczce mieszam algi mikronizowane z wodą do uzyskania gęstej pasty bez grudek. Na dekolt nakładam wilgotną gazę i rozprowadzam na niej maskę. Zdejmuję ją z gazą, zmywam resztki wodą i osuszam skórę.",
+    "20 min na skórze"
+   ],
+   [
+    "Krem",
+    "Rozprowadzam krem normalizujący na dekolcie i delikatnie go wklepuję.",
+    2
+   ]
   ]
  },
  "AU.61-01-24.06-SG": {
@@ -775,246 +839,6 @@
      "X"
     ]
    ],
-   "6": [
-    [
-     [
-      6.218487394957983,
-      20.689655172413794,
-      16.80672268907563,
-      14.244946492271108
-     ],
-     "Stanowisko"
-    ],
-    [
-     [
-      23.19327731092437,
-      20.689655172413794,
-      72.77310924369748,
-      14.244946492271108
-     ],
-     "Po higienie rąk przygotowuję czystą strefę pracy. Oczyszczam i dezynfekuję fotel, stolik, uchwyt lampy lupy oraz elementy aparatu i szpatułę zgodnie z instrukcjami. Zachowuję wymagany czas kontaktu preparatu. Sprawdzam oświetlenie lupy i działanie aparatu. Osłaniam fotel jednorazowym pokrowcem. Układam preparaty w kolejności użycia. Przygotowuję miskę z czystą wodą, materiały jednorazowe oraz pojemnik na odpady."
-    ],
-    [
-     [
-      6.218487394957983,
-      34.9346016646849,
-      16.80672268907563,
-      14.244946492271108
-     ],
-     "Klientka"
-    ],
-    [
-     [
-      23.19327731092437,
-      34.9346016646849,
-      72.77310924369748,
-      14.244946492271108
-     ],
-     "Pytam o potrzeby, choroby, leki, alergie i przeciwwskazania do ultradźwięków oraz masażu. Potwierdzam alergię na cynamon i sprawdzam skład kosmetyków. Objaśniam zabieg i uzyskuję zgodę. Zapewniam prywatność do przebrania w pobrany peniuar. Proszę o zdjęcie biżuterii, wygodnie układam klientkę i zabezpieczam jej włosy jednorazową opaską."
-    ],
-    [
-     [
-      6.218487394957983,
-      49.179548156956,
-      16.80672268907563,
-      14.2449464922711
-     ],
-     "Osoba wykonująca"
-    ],
-    [
-     [
-      23.19327731092437,
-      49.179548156956,
-      72.77310924369748,
-      14.2449464922711
-     ],
-     "Zakładam czysty, wyprasowany fartuch i ciche obuwie na płaskim obcasie. Zdejmuję własną biżuterię z dłoni i nadgarstków, związuję włosy. Mam krótkie, zadbane paznokcie. Myję ręce mydłem w płynie, osuszam i dezynfekuję suchą skórę dłoni przed kontaktem z twarzą."
-    ],
-    [
-     [
-      6.218487394957983,
-      63.424494649227114,
-      16.80672268907563,
-      14.244946492271115
-     ],
-     "Demakijaż oczu i ust"
-    ],
-    [
-     [
-      23.19327731092437,
-      63.424494649227114,
-      72.77310924369748,
-      14.244946492271115
-     ],
-     "Nasączam osobne płatki płynem do demakijażu oczu i ust. Przykładam płatek do zamkniętej powieki, czekam na rozpuszczenie makijażu i delikatnymi ruchami w dół usuwam tusz. Przy dolnej powiece proszę o spojrzenie w górę i oczyszczam od zewnętrznego do wewnętrznego kącika. Usta oczyszczam świeżym płatkiem ciągłym ruchem, w razie potrzeby wymieniam płatek."
-    ],
-    [
-     [
-      6.218487394957983,
-      77.66944114149823,
-      16.80672268907563,
-      14.2449464922711
-     ],
-     "Oczyszczenie twarzy"
-    ],
-    [
-     [
-      23.19327731092437,
-      77.66944114149823,
-      72.77310924369748,
-      14.2449464922711
-     ],
-     "Na zwilżonych dłoniach rozprowadzam piankę z aloesem. Myję twarz delikatnymi ruchami kolistymi. Zmywam pozostałości wodą przy użyciu czystych, zwilżonych płatków kosmetycznych."
-    ]
-   ],
-   "7": [
-    [
-     [
-      6.218487394957983,
-      20.689655172413794,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Tonizacja i diagnoza"
-    ],
-    [
-     [
-      23.19327731092437,
-      20.689655172413794,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Przecieram twarz płatkiem z bezalkoholowym tonikiem aloesowym. Osuszam, przykładając jednorazową chusteczkę. Włączam przygotowaną lampę lupę i oglądam oczyszczoną skórę. Zestawiam cechy widoczne w powiększeniu z wywiadem i wykluczam przeciwwskazania przed peelingiem i masażem."
-    ],
-    [
-     [
-      6.218487394957983,
-      38.495838287752676,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Peeling kawitacyjny"
-    ],
-    [
-     [
-      23.19327731092437,
-      38.495838287752676,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Zwilżam twarz płatkiem z płynem do peelingu kawitacyjnego. Stale utrzymuję wilgotność opracowywanego fragmentu. Prowadzę szpatułę pod kątem około 45° po kolejnych obszarach twarzy: czole, policzkach, nosie i brodzie, omijając okolice oczu. Przykładowy czas pracy szpatułą wynosi 10 minut. Usuwam pozostałości płynu. W razie potrzeby tonizuję i osuszam twarz."
-    ],
-    [
-     [
-      6.218487394957983,
-      56.30202140309156,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Masaż manualny"
-    ],
-    [
-     [
-      23.19327731092437,
-      56.30202140309156,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Rozprowadzam na twarzy żel chlorofilowy do masażu. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie wyciszające. Dostosowuję siłę do okolicy i odczuć klientki. Usuwam żel wodą i czystymi płatkami. W razie potrzeby tonizuję i osuszam twarz."
-    ],
-    [
-     [
-      6.218487394957983,
-      74.10820451843044,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Serum manualne"
-    ],
-    [
-     [
-      23.19327731092437,
-      74.10820451843044,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Ręcznie rozprowadzam na twarzy kremowe serum dotleniające do aplikacji manualnej. Lekko wmasowuję i pozostawiam do wchłonięcia przed nałożeniem maski."
-    ]
-   ],
-   "8": [
-    [
-     [
-      6.218487394957983,
-      20.689655172413794,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Przygotowanie i nałożenie maski"
-    ],
-    [
-     [
-      23.19327731092437,
-      20.689655172413794,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "W gumowej miseczce mieszam proszek alginatowy z wodą o temperaturze pokojowej w proporcji podanej przez producenta. Plastikową szpatułką sprawnie rozrabiam jednolitą masę o konsystencji gęstej śmietany. Rozkładam maskę dotleniającą od brody przez policzki i nos ku czołu, pozostawiając wolne nozdrza. Nakładam równomierną warstwę z odpowiednio grubym brzegiem. Pozostawiam maskę na skórze na 20 minut."
-    ],
-    [
-     [
-      6.218487394957983,
-      38.495838287752676,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Zdjęcie maski"
-    ],
-    [
-     [
-      23.19327731092437,
-      38.495838287752676,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "W razie potrzeby zwilżam płatkiem brzeg maski. Delikatnie odchylam go przy brodzie i zdejmuję związaną maskę w jednym płacie. Resztki zmywam czystą wodą i zwilżonymi płatkami. Tonizuję twarz i osuszam przez przykładanie chusteczki."
-    ],
-    [
-     [
-      6.218487394957983,
-      56.30202140309156,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Okolica oczu i twarz"
-    ],
-    [
-     [
-      23.19327731092437,
-      56.30202140309156,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Opuszkami palców delikatnie nakładam przeciwzmarszczkowy krem pod oczy, zgodnie z przeznaczeniem produktu. Następnie rozprowadzam krem dotleniający na dłoniach i aplikuję go na twarz klientki łagodnymi ruchami masażu. Przekazuję indywidualne zalecenia domowe."
-    ],
-    [
-     [
-      6.218487394957983,
-      74.10820451843044,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Zakończenie i porządek"
-    ],
-    [
-     [
-      23.19327731092437,
-      74.10820451843044,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Zdejmuję opaskę i pomagam klientce bezpiecznie wstać. Zapewniam prywatność przy zmianie peniuaru. Zakładam odpowiednie rękawice do prac porządkowych, usuwam pokrowiec. Segreguję odpady. Wyłączam sprzęt, oczyszczam i dezynfekuję elementy wielorazowe oraz powierzchnie fotela i stolika zgodnie z procedurą. Porządkuję stanowisko. Zdejmuję rękawice. Myję, osuszam i dezynfekuję ręce."
-    ]
-   ],
    "9": [
     [
      [
@@ -1269,7 +1093,74 @@
      "X"
     ]
    ]
-  }
+  },
+  "plan": [
+   [
+    "Stanowisko",
+    "Po higienie rąk przygotowuję czystą strefę pracy. Oczyszczam i dezynfekuję fotel, stolik, uchwyt lampy lupy oraz elementy aparatu i szpatułę zgodnie z instrukcjami. Zachowuję wymagany czas kontaktu preparatu. Sprawdzam oświetlenie lupy i działanie aparatu. Osłaniam fotel jednorazowym pokrowcem. Układam preparaty w kolejności użycia. Przygotowuję miskę z czystą wodą, materiały jednorazowe oraz pojemnik na odpady.",
+    null
+   ],
+   [
+    "Klientka",
+    "Pytam o potrzeby, choroby, leki, alergie i przeciwwskazania do ultradźwięków oraz masażu. Potwierdzam alergię na cynamon i sprawdzam skład kosmetyków. Objaśniam zabieg i uzyskuję zgodę. Zapewniam prywatność do przebrania w pobrany peniuar. Proszę o zdjęcie biżuterii, wygodnie układam klientkę i zabezpieczam jej włosy jednorazową opaską.",
+    null
+   ],
+   [
+    "Osoba wykonująca",
+    "Zakładam czysty, wyprasowany fartuch i ciche obuwie na płaskim obcasie. Zdejmuję własną biżuterię z dłoni i nadgarstków, związuję włosy. Mam krótkie, zadbane paznokcie. Myję ręce mydłem w płynie, osuszam i dezynfekuję suchą skórę dłoni przed kontaktem z twarzą.",
+    null
+   ],
+   [
+    "Demakijaż oczu i ust",
+    "Nasączam osobne płatki płynem do demakijażu oczu i ust. Przykładam płatek do zamkniętej powieki, czekam na rozpuszczenie makijażu i delikatnymi ruchami w dół usuwam tusz. Przy dolnej powiece proszę o spojrzenie w górę i oczyszczam od zewnętrznego do wewnętrznego kącika. Usta oczyszczam świeżym płatkiem ciągłym ruchem, w razie potrzeby wymieniam płatek.",
+    null
+   ],
+   [
+    "Oczyszczenie twarzy",
+    "Na zwilżonych dłoniach rozprowadzam piankę z aloesem. Myję twarz delikatnymi ruchami kolistymi. Zmywam pozostałości wodą przy użyciu czystych, zwilżonych płatków kosmetycznych.",
+    null
+   ],
+   [
+    "Tonizacja i diagnoza",
+    "Przecieram twarz płatkiem z bezalkoholowym tonikiem aloesowym. Osuszam, przykładając jednorazową chusteczkę. Włączam przygotowaną lampę lupę i oglądam oczyszczoną skórę. Zestawiam cechy widoczne w powiększeniu z wywiadem i wykluczam przeciwwskazania przed peelingiem i masażem.",
+    null
+   ],
+   [
+    "Peeling kawitacyjny",
+    "Zwilżam twarz płatkiem z płynem do peelingu kawitacyjnego. Stale utrzymuję wilgotność opracowywanego fragmentu. Prowadzę szpatułę pod kątem około 45° po kolejnych obszarach twarzy: czole, policzkach, nosie i brodzie, omijając okolice oczu. Przykładowy czas pracy szpatułą wynosi 10 minut. Usuwam pozostałości płynu. W razie potrzeby tonizuję i osuszam twarz.",
+    null
+   ],
+   [
+    "Masaż manualny",
+    "Rozprowadzam na twarzy żel chlorofilowy do masażu. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie wyciszające. Dostosowuję siłę do okolicy i odczuć klientki. Usuwam żel wodą i czystymi płatkami. W razie potrzeby tonizuję i osuszam twarz.",
+    null
+   ],
+   [
+    "Serum manualne",
+    "Ręcznie rozprowadzam na twarzy kremowe serum dotleniające do aplikacji manualnej. Lekko wmasowuję i pozostawiam do wchłonięcia przed nałożeniem maski.",
+    null
+   ],
+   [
+    "Przygotowanie i nałożenie maski",
+    "W gumowej miseczce mieszam proszek alginatowy z wodą o temperaturze pokojowej w proporcji podanej przez producenta. Plastikową szpatułką sprawnie rozrabiam jednolitą masę o konsystencji gęstej śmietany. Rozkładam maskę dotleniającą od brody przez policzki i nos ku czołu, pozostawiając wolne nozdrza. Nakładam równomierną warstwę z odpowiednio grubym brzegiem. Pozostawiam maskę na skórze na 20 minut.",
+    null
+   ],
+   [
+    "Zdjęcie maski",
+    "W razie potrzeby zwilżam płatkiem brzeg maski. Delikatnie odchylam go przy brodzie i zdejmuję związaną maskę w jednym płacie. Resztki zmywam czystą wodą i zwilżonymi płatkami. Tonizuję twarz i osuszam przez przykładanie chusteczki.",
+    null
+   ],
+   [
+    "Okolica oczu i twarz",
+    "Opuszkami palców delikatnie nakładam przeciwzmarszczkowy krem pod oczy, zgodnie z przeznaczeniem produktu. Następnie rozprowadzam krem dotleniający na dłoniach i aplikuję go na twarz klientki łagodnymi ruchami masażu. Przekazuję indywidualne zalecenia domowe.",
+    null
+   ],
+   [
+    "Zakończenie i porządek",
+    "Zdejmuję opaskę i pomagam klientce bezpiecznie wstać. Zapewniam prywatność przy zmianie peniuaru. Zakładam odpowiednie rękawice do prac porządkowych, usuwam pokrowiec. Segreguję odpady. Wyłączam sprzęt, oczyszczam i dezynfekuję elementy wielorazowe oraz powierzchnie fotela i stolika zgodnie z procedurą. Porządkuję stanowisko. Zdejmuję rękawice. Myję, osuszam i dezynfekuję ręce.",
+    null
+   ]
+  ]
  },
  "A.61-01-24.06-SG": {
   "sections": [
@@ -1656,246 +1547,6 @@
      "X"
     ]
    ],
-   "6": [
-    [
-     [
-      6.218487394957983,
-      20.689655172413794,
-      16.80672268907563,
-      14.244946492271108
-     ],
-     "Stanowisko"
-    ],
-    [
-     [
-      23.19327731092437,
-      20.689655172413794,
-      72.77310924369748,
-      14.244946492271108
-     ],
-     "Po higienie rąk przygotowuję czystą strefę pracy. Oczyszczam i dezynfekuję fotel, stolik, uchwyt lampy lupy oraz elementy aparatu i szpatułę zgodnie z instrukcjami. Zachowuję wymagany czas kontaktu preparatu. Sprawdzam oświetlenie lupy i działanie aparatu. Osłaniam fotel jednorazowym pokrowcem. Układam preparaty w kolejności użycia. Przygotowuję miskę z czystą wodą, materiały jednorazowe oraz pojemnik na odpady."
-    ],
-    [
-     [
-      6.218487394957983,
-      34.9346016646849,
-      16.80672268907563,
-      14.244946492271108
-     ],
-     "Klientka"
-    ],
-    [
-     [
-      23.19327731092437,
-      34.9346016646849,
-      72.77310924369748,
-      14.244946492271108
-     ],
-     "Pytam o potrzeby, choroby, leki, alergie i przeciwwskazania do ultradźwięków oraz masażu. Potwierdzam alergię na cynamon i sprawdzam skład kosmetyków. Objaśniam zabieg i uzyskuję zgodę. Zapewniam prywatność do przebrania w pobrany peniuar. Proszę o zdjęcie biżuterii, wygodnie układam klientkę i zabezpieczam jej włosy jednorazową opaską."
-    ],
-    [
-     [
-      6.218487394957983,
-      49.179548156956,
-      16.80672268907563,
-      14.2449464922711
-     ],
-     "Osoba wykonująca"
-    ],
-    [
-     [
-      23.19327731092437,
-      49.179548156956,
-      72.77310924369748,
-      14.2449464922711
-     ],
-     "Zakładam czysty, wyprasowany fartuch i ciche obuwie na płaskim obcasie. Zdejmuję własną biżuterię z dłoni i nadgarstków, związuję włosy. Mam krótkie, zadbane paznokcie. Myję ręce mydłem w płynie, osuszam i dezynfekuję suchą skórę dłoni przed kontaktem z twarzą."
-    ],
-    [
-     [
-      6.218487394957983,
-      63.424494649227114,
-      16.80672268907563,
-      14.244946492271115
-     ],
-     "Demakijaż oczu i ust"
-    ],
-    [
-     [
-      23.19327731092437,
-      63.424494649227114,
-      72.77310924369748,
-      14.244946492271115
-     ],
-     "Nasączam osobne płatki płynem do demakijażu oczu i ust. Przykładam płatek do zamkniętej powieki, czekam na rozpuszczenie makijażu i delikatnymi ruchami w dół usuwam tusz. Przy dolnej powiece proszę o spojrzenie w górę i oczyszczam od zewnętrznego do wewnętrznego kącika. Usta oczyszczam świeżym płatkiem ciągłym ruchem, w razie potrzeby wymieniam płatek."
-    ],
-    [
-     [
-      6.218487394957983,
-      77.66944114149823,
-      16.80672268907563,
-      14.2449464922711
-     ],
-     "Oczyszczenie twarzy"
-    ],
-    [
-     [
-      23.19327731092437,
-      77.66944114149823,
-      72.77310924369748,
-      14.2449464922711
-     ],
-     "Na zwilżonych dłoniach rozprowadzam piankę z aloesem. Myję twarz delikatnymi ruchami kolistymi. Zmywam pozostałości wodą przy użyciu czystych, zwilżonych płatków kosmetycznych."
-    ]
-   ],
-   "7": [
-    [
-     [
-      6.218487394957983,
-      20.689655172413794,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Tonizacja i diagnoza"
-    ],
-    [
-     [
-      23.19327731092437,
-      20.689655172413794,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Przecieram twarz płatkiem z bezalkoholowym tonikiem aloesowym. Osuszam, przykładając jednorazową chusteczkę. Włączam przygotowaną lampę lupę i oglądam oczyszczoną skórę. Zestawiam cechy widoczne w powiększeniu z wywiadem i wykluczam przeciwwskazania przed peelingiem i masażem."
-    ],
-    [
-     [
-      6.218487394957983,
-      38.495838287752676,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Peeling kawitacyjny"
-    ],
-    [
-     [
-      23.19327731092437,
-      38.495838287752676,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Zwilżam twarz płatkiem z płynem do peelingu kawitacyjnego. Stale utrzymuję wilgotność opracowywanego fragmentu. Prowadzę szpatułę pod kątem około 45° po kolejnych obszarach twarzy: czole, policzkach, nosie i brodzie, omijając okolice oczu. Przykładowy czas pracy szpatułą wynosi 10 minut. Usuwam pozostałości płynu. W razie potrzeby tonizuję i osuszam twarz."
-    ],
-    [
-     [
-      6.218487394957983,
-      56.30202140309156,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Masaż manualny"
-    ],
-    [
-     [
-      23.19327731092437,
-      56.30202140309156,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Rozprowadzam na twarzy żel chlorofilowy do masażu. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie wyciszające. Dostosowuję siłę do okolicy i odczuć klientki. Usuwam żel wodą i czystymi płatkami. W razie potrzeby tonizuję i osuszam twarz."
-    ],
-    [
-     [
-      6.218487394957983,
-      74.10820451843044,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Serum manualne"
-    ],
-    [
-     [
-      23.19327731092437,
-      74.10820451843044,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Ręcznie rozprowadzam na twarzy kremowe serum dotleniające do aplikacji manualnej. Lekko wmasowuję i pozostawiam do wchłonięcia przed nałożeniem maski."
-    ]
-   ],
-   "8": [
-    [
-     [
-      6.218487394957983,
-      20.689655172413794,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Przygotowanie i nałożenie maski"
-    ],
-    [
-     [
-      23.19327731092437,
-      20.689655172413794,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "W gumowej miseczce mieszam proszek alginatowy z wodą o temperaturze pokojowej w proporcji podanej przez producenta. Plastikową szpatułką sprawnie rozrabiam jednolitą masę o konsystencji gęstej śmietany. Rozkładam maskę dotleniającą od brody przez policzki i nos ku czołu, pozostawiając wolne nozdrza. Nakładam równomierną warstwę z odpowiednio grubym brzegiem. Pozostawiam maskę na skórze na 20 minut."
-    ],
-    [
-     [
-      6.218487394957983,
-      38.495838287752676,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Zdjęcie maski"
-    ],
-    [
-     [
-      23.19327731092437,
-      38.495838287752676,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "W razie potrzeby zwilżam płatkiem brzeg maski. Delikatnie odchylam go przy brodzie i zdejmuję związaną maskę w jednym płacie. Resztki zmywam czystą wodą i zwilżonymi płatkami. Tonizuję twarz i osuszam przez przykładanie chusteczki."
-    ],
-    [
-     [
-      6.218487394957983,
-      56.30202140309156,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Okolica oczu i twarz"
-    ],
-    [
-     [
-      23.19327731092437,
-      56.30202140309156,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Opuszkami palców delikatnie nakładam przeciwzmarszczkowy krem pod oczy, zgodnie z przeznaczeniem produktu. Następnie rozprowadzam krem dotleniający na dłoniach i aplikuję go na twarz klientki łagodnymi ruchami masażu. Przekazuję indywidualne zalecenia domowe."
-    ],
-    [
-     [
-      6.218487394957983,
-      74.10820451843044,
-      16.80672268907563,
-      17.806183115338882
-     ],
-     "Zakończenie i porządek"
-    ],
-    [
-     [
-      23.19327731092437,
-      74.10820451843044,
-      72.77310924369748,
-      17.806183115338882
-     ],
-     "Zdejmuję opaskę i pomagam klientce bezpiecznie wstać. Zapewniam prywatność przy zmianie peniuaru. Zakładam odpowiednie rękawice do prac porządkowych, usuwam pokrowiec. Segreguję odpady. Wyłączam sprzęt, oczyszczam i dezynfekuję elementy wielorazowe oraz powierzchnie fotela i stolika zgodnie z procedurą. Porządkuję stanowisko. Zdejmuję rękawice. Myję, osuszam i dezynfekuję ręce."
-    ]
-   ],
    "9": [
     [
      [
@@ -2150,7 +1801,74 @@
      "X"
     ]
    ]
-  }
+  },
+  "plan": [
+   [
+    "Stanowisko",
+    "Po higienie rąk przygotowuję czystą strefę pracy. Oczyszczam i dezynfekuję fotel, stolik, uchwyt lampy lupy oraz elementy aparatu i szpatułę zgodnie z instrukcjami. Zachowuję wymagany czas kontaktu preparatu. Sprawdzam oświetlenie lupy i działanie aparatu. Osłaniam fotel jednorazowym pokrowcem. Układam preparaty w kolejności użycia. Przygotowuję miskę z czystą wodą, materiały jednorazowe oraz pojemnik na odpady.",
+    null
+   ],
+   [
+    "Klientka",
+    "Pytam o potrzeby, choroby, leki, alergie i przeciwwskazania do ultradźwięków oraz masażu. Potwierdzam alergię na cynamon i sprawdzam skład kosmetyków. Objaśniam zabieg i uzyskuję zgodę. Zapewniam prywatność do przebrania w pobrany peniuar. Proszę o zdjęcie biżuterii, wygodnie układam klientkę i zabezpieczam jej włosy jednorazową opaską.",
+    null
+   ],
+   [
+    "Osoba wykonująca",
+    "Zakładam czysty, wyprasowany fartuch i ciche obuwie na płaskim obcasie. Zdejmuję własną biżuterię z dłoni i nadgarstków, związuję włosy. Mam krótkie, zadbane paznokcie. Myję ręce mydłem w płynie, osuszam i dezynfekuję suchą skórę dłoni przed kontaktem z twarzą.",
+    null
+   ],
+   [
+    "Demakijaż oczu i ust",
+    "Nasączam osobne płatki płynem do demakijażu oczu i ust. Przykładam płatek do zamkniętej powieki, czekam na rozpuszczenie makijażu i delikatnymi ruchami w dół usuwam tusz. Przy dolnej powiece proszę o spojrzenie w górę i oczyszczam od zewnętrznego do wewnętrznego kącika. Usta oczyszczam świeżym płatkiem ciągłym ruchem, w razie potrzeby wymieniam płatek.",
+    null
+   ],
+   [
+    "Oczyszczenie twarzy",
+    "Na zwilżonych dłoniach rozprowadzam piankę z aloesem. Myję twarz delikatnymi ruchami kolistymi. Zmywam pozostałości wodą przy użyciu czystych, zwilżonych płatków kosmetycznych.",
+    null
+   ],
+   [
+    "Tonizacja i diagnoza",
+    "Przecieram twarz płatkiem z bezalkoholowym tonikiem aloesowym. Osuszam, przykładając jednorazową chusteczkę. Włączam przygotowaną lampę lupę i oglądam oczyszczoną skórę. Zestawiam cechy widoczne w powiększeniu z wywiadem i wykluczam przeciwwskazania przed peelingiem i masażem.",
+    null
+   ],
+   [
+    "Peeling kawitacyjny",
+    "Zwilżam twarz płatkiem z płynem do peelingu kawitacyjnego. Stale utrzymuję wilgotność opracowywanego fragmentu. Prowadzę szpatułę pod kątem około 45° po kolejnych obszarach twarzy: czole, policzkach, nosie i brodzie, omijając okolice oczu. Przykładowy czas pracy szpatułą wynosi 10 minut. Usuwam pozostałości płynu. W razie potrzeby tonizuję i osuszam twarz.",
+    null
+   ],
+   [
+    "Masaż manualny",
+    "Rozprowadzam na twarzy żel chlorofilowy do masażu. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie wyciszające. Dostosowuję siłę do okolicy i odczuć klientki. Usuwam żel wodą i czystymi płatkami. W razie potrzeby tonizuję i osuszam twarz.",
+    null
+   ],
+   [
+    "Serum manualne",
+    "Ręcznie rozprowadzam na twarzy kremowe serum dotleniające do aplikacji manualnej. Lekko wmasowuję i pozostawiam do wchłonięcia przed nałożeniem maski.",
+    null
+   ],
+   [
+    "Przygotowanie i nałożenie maski",
+    "W gumowej miseczce mieszam proszek alginatowy z wodą o temperaturze pokojowej w proporcji podanej przez producenta. Plastikową szpatułką sprawnie rozrabiam jednolitą masę o konsystencji gęstej śmietany. Rozkładam maskę dotleniającą od brody przez policzki i nos ku czołu, pozostawiając wolne nozdrza. Nakładam równomierną warstwę z odpowiednio grubym brzegiem. Pozostawiam maskę na skórze na 20 minut.",
+    null
+   ],
+   [
+    "Zdjęcie maski",
+    "W razie potrzeby zwilżam płatkiem brzeg maski. Delikatnie odchylam go przy brodzie i zdejmuję związaną maskę w jednym płacie. Resztki zmywam czystą wodą i zwilżonymi płatkami. Tonizuję twarz i osuszam przez przykładanie chusteczki.",
+    null
+   ],
+   [
+    "Okolica oczu i twarz",
+    "Opuszkami palców delikatnie nakładam przeciwzmarszczkowy krem pod oczy, zgodnie z przeznaczeniem produktu. Następnie rozprowadzam krem dotleniający na dłoniach i aplikuję go na twarz klientki łagodnymi ruchami masażu. Przekazuję indywidualne zalecenia domowe.",
+    null
+   ],
+   [
+    "Zakończenie i porządek",
+    "Zdejmuję opaskę i pomagam klientce bezpiecznie wstać. Zapewniam prywatność przy zmianie peniuaru. Zakładam odpowiednie rękawice do prac porządkowych, usuwam pokrowiec. Segreguję odpady. Wyłączam sprzęt, oczyszczam i dezynfekuję elementy wielorazowe oraz powierzchnie fotela i stolika zgodnie z procedurą. Porządkuję stanowisko. Zdejmuję rękawice. Myję, osuszam i dezynfekuję ręce.",
+    null
+   ]
+  ]
  },
  "AU.61-01-24.01-SG": {
   "sections": [
@@ -2236,6 +1954,68 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Demakijaż ust",
+    "Świeżym płatkiem z płynem do demakijażu ust usuwam pomadkę od kącików w kierunku środka ust.",
+    1
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam żel antybakteryjny delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem z ekstraktem z fiołka trójbarwnego.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Rozprowadzam peeling drobnoziarnisty z ekstraktem z drożdży. Masuję delikatnie ruchami kolistymi, omijając oczy i usta. Zmywam wodą i osuszam twarz.",
+    3
+   ],
+   [
+    "Rozpulchnienie",
+    "Szpatułką pobieram kremową maskę z ekstraktem z lipy. Nakładam pędzlem z pominięciem oczu i ust. Po upływie czasu usuwam maskę.",
+    "15 min na skórze"
+   ],
+   [
+    "Oczyszczanie manualne",
+    "Zakładam jednorazowe rękawiczki. Przez sterylne gaziki usuwam zaskórniki w okolicy nosa i brody. Zużyte materiały odkładam do właściwego pojemnika.",
+    15
+   ],
+   [
+    "Dezynfekcja",
+    "Przecieram skórę preparatem do dezynfekcji skóry twarzy. Zachowuję wymagany czas kontaktu i czekam do całkowitego wyschnięcia.",
+    "wg instrukcji"
+   ],
+   [
+    "Darsonwalizacja",
+    "Informuję o możliwym mrowieniu. Na suchej skórze przesuwam pelotę grzybkową ruchami kolistymi, bez odrywania. Dostosowuję natężenie do odczuć klientki.",
+    5
+   ],
+   [
+    "Maska kaolinowa",
+    "W miseczce rozrabiam proszek z wodą mineralną. Rozprowadzam pędzlem, omijając oczy i usta. Zmywam wilgotnymi płatkami i osuszam twarz.",
+    "15 min na skórze"
+   ],
+   [
+    "Zakończenie",
+    "Wklepuję żel pod oczy. Na twarz aplikuję krem matujący i przekazuję zalecenia do domu.",
+    2
+   ]
   ]
  },
  "A.61-01-24.01-SG": {
@@ -2322,6 +2102,68 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Demakijaż ust",
+    "Świeżym płatkiem z płynem do demakijażu ust usuwam pomadkę od kącików w kierunku środka ust.",
+    1
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam żel antybakteryjny delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem z ekstraktem z fiołka trójbarwnego.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Rozprowadzam peeling drobnoziarnisty z ekstraktem z drożdży. Masuję delikatnie ruchami kolistymi, omijając oczy i usta. Zmywam wodą i osuszam twarz.",
+    3
+   ],
+   [
+    "Rozpulchnienie",
+    "Szpatułką pobieram kremową maskę z ekstraktem z lipy. Nakładam pędzlem z pominięciem oczu i ust. Po upływie czasu usuwam maskę.",
+    "15 min na skórze"
+   ],
+   [
+    "Oczyszczanie manualne",
+    "Zakładam jednorazowe rękawiczki. Przez sterylne gaziki usuwam zaskórniki w okolicy nosa i brody. Zużyte materiały odkładam do właściwego pojemnika.",
+    15
+   ],
+   [
+    "Dezynfekcja",
+    "Przecieram skórę preparatem do dezynfekcji skóry twarzy. Zachowuję wymagany czas kontaktu i czekam do całkowitego wyschnięcia.",
+    "wg instrukcji"
+   ],
+   [
+    "Darsonwalizacja",
+    "Informuję o możliwym mrowieniu. Na suchej skórze przesuwam pelotę grzybkową ruchami kolistymi, bez odrywania. Dostosowuję natężenie do odczuć klientki.",
+    5
+   ],
+   [
+    "Maska kaolinowa",
+    "W miseczce rozrabiam proszek z wodą mineralną. Rozprowadzam pędzlem, omijając oczy i usta. Zmywam wilgotnymi płatkami i osuszam twarz.",
+    "15 min na skórze"
+   ],
+   [
+    "Zakończenie",
+    "Wklepuję żel pod oczy. Na twarz aplikuję krem matujący i przekazuję zalecenia do domu.",
+    2
+   ]
   ]
  },
  "AU.61-01-23.01-SG": {
@@ -2475,6 +2317,53 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam mleczko kosmetyczne delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem bezalkoholowym.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Pędzelkiem rozprowadzam peeling enzymatyczny na twarzy, omijając oczy. Zmywam wodą i osuszam skórę.",
+    "5 min na skórze"
+   ],
+   [
+    "Serum",
+    "Opuszkami palców delikatnie wklepuję serum nawilżające na okolice oczu.",
+    2
+   ],
+   [
+    "Masaż",
+    "Nakładam kolagenowy krem do masażu. W okolicy oczu wykonuję delikatne głaskanie, rozcieranie, ugniatanie i oklepywanie. Nie uciskam gałek ocznych.",
+    5
+   ],
+   [
+    "Maska",
+    "Mieszam szpatułką maskę algową do okolic oczu z wodą na jednolitą masę. Nakładam na okolicę oczu zgodnie z przeznaczeniem preparatu. Po związaniu zdejmuję w całości.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem nawilżający na dzień i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "A.61-01-22.06-SG": {
@@ -2557,6 +2446,53 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam mleczko kosmetyczne delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem bezalkoholowym.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Pędzelkiem rozprowadzam peeling enzymatyczny na twarzy, omijając oczy. Zmywam wodą i osuszam skórę.",
+    "5 min na skórze"
+   ],
+   [
+    "Serum",
+    "Opuszkami palców delikatnie wklepuję serum nawilżające na okolice oczu.",
+    2
+   ],
+   [
+    "Masaż",
+    "Nakładam kolagenowy krem do masażu. W okolicy oczu wykonuję delikatne głaskanie, rozcieranie, ugniatanie i oklepywanie. Nie uciskam gałek ocznych.",
+    5
+   ],
+   [
+    "Maska",
+    "Mieszam szpatułką maskę algową do okolic oczu z wodą na jednolitą masę. Nakładam na okolicę oczu zgodnie z przeznaczeniem preparatu. Po związaniu zdejmuję w całości.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem nawilżający na dzień i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "AU.61-01-22.01-SG": {
@@ -2638,6 +2574,48 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Mycie twarzy",
+    "Rozprowadzam piankę oczyszczającą delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi bezalkoholowym tonikiem z aloesem.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling kawitacyjny",
+    "Zwilżam skórę płynem do peelingu kawitacyjnego. Przesuwam szpatułę po wilgotnej skórze, omijając oczy. Usuwam pozostałości płynu.",
+    10
+   ],
+   [
+    "Masaż",
+    "Rozprowadzam żel chlorofilowy do masażu. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie. Usuwam nadmiar preparatu.",
+    15
+   ],
+   [
+    "Serum",
+    "Opuszkami palców rozprowadzam kremowe serum dotleniające do aplikacji manualnej na twarzy, lekko wklepuję i pozostawiam do wchłonięcia.",
+    2
+   ],
+   [
+    "Maska",
+    "W gumowej miseczce szpatułką mieszam dotleniającą maskę alginatową z wodą na gładką masę. Nakładam szpatułką na twarz. Po związaniu zdejmuję w jednym kawałku, usuwam resztki wilgotnymi płatkami.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem dotleniający i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "A.61-01-22.01-SG": {
@@ -2719,6 +2697,48 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Mycie twarzy",
+    "Rozprowadzam piankę oczyszczającą delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi bezalkoholowym tonikiem z aloesem.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling kawitacyjny",
+    "Zwilżam skórę płynem do peelingu kawitacyjnego. Przesuwam szpatułę po wilgotnej skórze, omijając oczy. Usuwam pozostałości płynu.",
+    10
+   ],
+   [
+    "Masaż",
+    "Rozprowadzam żel chlorofilowy do masażu. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie. Usuwam nadmiar preparatu.",
+    15
+   ],
+   [
+    "Serum",
+    "Opuszkami palców rozprowadzam kremowe serum dotleniające do aplikacji manualnej na twarzy, lekko wklepuję i pozostawiam do wchłonięcia.",
+    2
+   ],
+   [
+    "Maska",
+    "W gumowej miseczce szpatułką mieszam dotleniającą maskę alginatową z wodą na gładką masę. Nakładam szpatułką na twarz. Po związaniu zdejmuję w jednym kawałku, usuwam resztki wilgotnymi płatkami.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem dotleniający i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "AU.61-01-21.06-SG": {
@@ -3175,122 +3195,6 @@
      "Przeprowadzam wywiad i wykluczam przeciwwskazania. Potwierdzam alergię na aloes, sprawdzam skład preparatów. Wyjaśniam przebieg i odczucia. Zakładam klientce peniuar i czepek, układam ją wygodnie na fotelu."
     ]
    ],
-   "7": [
-    [
-     [
-      6.213,
-      10.986,
-      14.022,
-      82.66
-     ],
-     "1. Demakijaż\n\n2. Tonizacja\n\n3. Diagnoza"
-    ],
-    [
-     [
-      20.487,
-      10.986,
-      60.453,
-      82.66
-     ],
-     "1. Płatkami z płynem usuwam makijaż oczu i ust. Twarz oczyszczam żelem antybakteryjnym, zmywam go wodą i osuszam skórę.\n\n2. Przecieram twarz płatkami nasączonymi tonikiem z ekstraktem z fiołka trójbarwnego.\n\n3. Oglądam skórę pod lampą lupą. Oceniam ujścia gruczołów łojowych, zaskórniki, szorstkość i łuszczenie."
-    ],
-    [
-     [
-      81.192,
-      10.986,
-      12.846,
-      82.66
-     ],
-     "1. 5 min\n\n2. 1 min\n\n3. 3 min"
-    ]
-   ],
-   "8": [
-    [
-     [
-      6.213,
-      10.986,
-      14.022,
-      82.66
-     ],
-     "1. Peeling\n\n2. Rozpulchnienie"
-    ],
-    [
-     [
-      20.487,
-      10.986,
-      60.453,
-      82.66
-     ],
-     "1. Rozprowadzam peeling drobnoziarnisty z ekstraktem z drożdży. Wykonuję delikatne ruchy koliste. Zmywam preparat wodą.\n\n2. Szpatułką pobieram kremową maskę z ekstraktem z lipy. Nakładam pędzlem z pominięciem oczu i ust. Po upływie czasu usuwam maskę."
-    ],
-    [
-     [
-      81.192,
-      10.986,
-      12.846,
-      82.66
-     ],
-     "1. 3 min\n\n2. 15 min na skórze"
-    ]
-   ],
-   "9": [
-    [
-     [
-      6.213,
-      10.986,
-      14.022,
-      82.66
-     ],
-     "1. Oczyszczanie\n\n2. Dezynfekcja\n\n3. Darsonwalizacja"
-    ],
-    [
-     [
-      20.487,
-      10.986,
-      60.453,
-      82.66
-     ],
-     "1. Zakładam rękawiczki. Do manualnego oczyszczania okolicy nosa i brody używam sterylnych gazików. Zużyte materiały odkładam do odpowiedniego pojemnika.\n\n2. Przecieram skórę preparatem przeznaczonym do dezynfekcji skóry twarzy. Pozostawiam do całkowitego wyschnięcia.\n\n3. Na suchej skórze stosuję szklaną pelotę. Dostosowuję natężenie do odczuć klientki. Przesuwam pelotę ruchami kolistymi bez odrywania jej od skóry."
-    ],
-    [
-     [
-      81.192,
-      10.986,
-      12.846,
-      82.66
-     ],
-     "1. 15 min\n\n2. Według instrukcji środka\n\n3. 5 min"
-    ]
-   ],
-   "10": [
-    [
-     [
-      6.213,
-      10.986,
-      14.022,
-      82.66
-     ],
-     "1. Maska\n\n2. Zakończenie"
-    ],
-    [
-     [
-      20.487,
-      10.986,
-      60.453,
-      82.66
-     ],
-     "1. W miseczce rozrabiam maskę kaolinową z wodą mineralną. Rozprowadzam ją pędzlem, omijam oczy i usta. Po upływie czasu zmywam i osuszam twarz.\n\n2. Delikatnie wklepuję żel pod oczy, na twarz aplikuję krem matujący. Przekazuję zalecenia pielęgnacyjne."
-    ],
-    [
-     [
-      81.192,
-      10.986,
-      12.846,
-      82.66
-     ],
-     "1. 15 min na skórze\n\n2. 2 min"
-    ]
-   ],
    "11": [
     [
      [
@@ -3455,7 +3359,69 @@
      "X"
     ]
    ]
-  }
+  },
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Demakijaż ust",
+    "Świeżym płatkiem z płynem do demakijażu ust usuwam pomadkę od kącików w kierunku środka ust.",
+    1
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam żel antybakteryjny delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem z ekstraktem z fiołka trójbarwnego.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Rozprowadzam peeling drobnoziarnisty z ekstraktem z drożdży. Masuję delikatnie ruchami kolistymi, omijając oczy i usta. Zmywam wodą i osuszam twarz.",
+    3
+   ],
+   [
+    "Rozpulchnienie",
+    "Szpatułką pobieram kremową maskę z ekstraktem z lipy. Nakładam pędzlem z pominięciem oczu i ust. Po upływie czasu usuwam maskę.",
+    "15 min na skórze"
+   ],
+   [
+    "Oczyszczanie manualne",
+    "Zakładam jednorazowe rękawiczki. Przez sterylne gaziki usuwam zaskórniki w okolicy nosa i brody. Zużyte materiały odkładam do właściwego pojemnika.",
+    15
+   ],
+   [
+    "Dezynfekcja",
+    "Przecieram skórę preparatem do dezynfekcji skóry twarzy. Zachowuję wymagany czas kontaktu i czekam do całkowitego wyschnięcia.",
+    "wg instrukcji"
+   ],
+   [
+    "Darsonwalizacja",
+    "Informuję o możliwym mrowieniu. Na suchej skórze przesuwam pelotę grzybkową ruchami kolistymi, bez odrywania. Dostosowuję natężenie do odczuć klientki.",
+    5
+   ],
+   [
+    "Maska kaolinowa",
+    "W miseczce rozrabiam proszek z wodą mineralną. Rozprowadzam pędzlem, omijając oczy i usta. Zmywam wilgotnymi płatkami i osuszam twarz.",
+    "15 min na skórze"
+   ],
+   [
+    "Zakończenie",
+    "Wklepuję żel pod oczy. Na twarz aplikuję krem matujący i przekazuję zalecenia do domu.",
+    2
+   ]
+  ]
  },
  "A.61-01-21.06-SG": {
   "sections": [
@@ -3911,122 +3877,6 @@
      "Przeprowadzam wywiad i wykluczam przeciwwskazania. Potwierdzam alergię na aloes, sprawdzam skład preparatów. Wyjaśniam przebieg i odczucia. Zakładam klientce peniuar i czepek, układam ją wygodnie na fotelu."
     ]
    ],
-   "7": [
-    [
-     [
-      6.213,
-      10.986,
-      14.022,
-      82.66
-     ],
-     "1. Demakijaż\n\n2. Tonizacja\n\n3. Diagnoza"
-    ],
-    [
-     [
-      20.487,
-      10.986,
-      60.453,
-      82.66
-     ],
-     "1. Płatkami z płynem usuwam makijaż oczu i ust. Twarz oczyszczam żelem antybakteryjnym, zmywam go wodą i osuszam skórę.\n\n2. Przecieram twarz płatkami nasączonymi tonikiem z ekstraktem z fiołka trójbarwnego.\n\n3. Oglądam skórę pod lampą lupą. Oceniam ujścia gruczołów łojowych, zaskórniki, szorstkość i łuszczenie."
-    ],
-    [
-     [
-      81.192,
-      10.986,
-      12.846,
-      82.66
-     ],
-     "1. 5 min\n\n2. 1 min\n\n3. 3 min"
-    ]
-   ],
-   "8": [
-    [
-     [
-      6.213,
-      10.986,
-      14.022,
-      82.66
-     ],
-     "1. Peeling\n\n2. Rozpulchnienie"
-    ],
-    [
-     [
-      20.487,
-      10.986,
-      60.453,
-      82.66
-     ],
-     "1. Rozprowadzam peeling drobnoziarnisty z ekstraktem z drożdży. Wykonuję delikatne ruchy koliste. Zmywam preparat wodą.\n\n2. Szpatułką pobieram kremową maskę z ekstraktem z lipy. Nakładam pędzlem z pominięciem oczu i ust. Po upływie czasu usuwam maskę."
-    ],
-    [
-     [
-      81.192,
-      10.986,
-      12.846,
-      82.66
-     ],
-     "1. 3 min\n\n2. 15 min na skórze"
-    ]
-   ],
-   "9": [
-    [
-     [
-      6.213,
-      10.986,
-      14.022,
-      82.66
-     ],
-     "1. Oczyszczanie\n\n2. Dezynfekcja\n\n3. Darsonwalizacja"
-    ],
-    [
-     [
-      20.487,
-      10.986,
-      60.453,
-      82.66
-     ],
-     "1. Zakładam rękawiczki. Do manualnego oczyszczania okolicy nosa i brody używam sterylnych gazików. Zużyte materiały odkładam do odpowiedniego pojemnika.\n\n2. Przecieram skórę preparatem przeznaczonym do dezynfekcji skóry twarzy. Pozostawiam do całkowitego wyschnięcia.\n\n3. Na suchej skórze stosuję szklaną pelotę. Dostosowuję natężenie do odczuć klientki. Przesuwam pelotę ruchami kolistymi bez odrywania jej od skóry."
-    ],
-    [
-     [
-      81.192,
-      10.986,
-      12.846,
-      82.66
-     ],
-     "1. 15 min\n\n2. Według instrukcji środka\n\n3. 5 min"
-    ]
-   ],
-   "10": [
-    [
-     [
-      6.213,
-      10.986,
-      14.022,
-      82.66
-     ],
-     "1. Maska\n\n2. Zakończenie"
-    ],
-    [
-     [
-      20.487,
-      10.986,
-      60.453,
-      82.66
-     ],
-     "1. W miseczce rozrabiam maskę kaolinową z wodą mineralną. Rozprowadzam ją pędzlem, omijam oczy i usta. Po upływie czasu zmywam i osuszam twarz.\n\n2. Delikatnie wklepuję żel pod oczy, na twarz aplikuję krem matujący. Przekazuję zalecenia pielęgnacyjne."
-    ],
-    [
-     [
-      81.192,
-      10.986,
-      12.846,
-      82.66
-     ],
-     "1. 15 min na skórze\n\n2. 2 min"
-    ]
-   ],
    "11": [
     [
      [
@@ -4191,7 +4041,69 @@
      "X"
     ]
    ]
-  }
+  },
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Demakijaż ust",
+    "Świeżym płatkiem z płynem do demakijażu ust usuwam pomadkę od kącików w kierunku środka ust.",
+    1
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam żel antybakteryjny delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem z ekstraktem z fiołka trójbarwnego.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Rozprowadzam peeling drobnoziarnisty z ekstraktem z drożdży. Masuję delikatnie ruchami kolistymi, omijając oczy i usta. Zmywam wodą i osuszam twarz.",
+    3
+   ],
+   [
+    "Rozpulchnienie",
+    "Szpatułką pobieram kremową maskę z ekstraktem z lipy. Nakładam pędzlem z pominięciem oczu i ust. Po upływie czasu usuwam maskę.",
+    "15 min na skórze"
+   ],
+   [
+    "Oczyszczanie manualne",
+    "Zakładam jednorazowe rękawiczki. Przez sterylne gaziki usuwam zaskórniki w okolicy nosa i brody. Zużyte materiały odkładam do właściwego pojemnika.",
+    15
+   ],
+   [
+    "Dezynfekcja",
+    "Przecieram skórę preparatem do dezynfekcji skóry twarzy. Zachowuję wymagany czas kontaktu i czekam do całkowitego wyschnięcia.",
+    "wg instrukcji"
+   ],
+   [
+    "Darsonwalizacja",
+    "Informuję o możliwym mrowieniu. Na suchej skórze przesuwam pelotę grzybkową ruchami kolistymi, bez odrywania. Dostosowuję natężenie do odczuć klientki.",
+    5
+   ],
+   [
+    "Maska kaolinowa",
+    "W miseczce rozrabiam proszek z wodą mineralną. Rozprowadzam pędzlem, omijając oczy i usta. Zmywam wilgotnymi płatkami i osuszam twarz.",
+    "15 min na skórze"
+   ],
+   [
+    "Zakończenie",
+    "Wklepuję żel pod oczy. Na twarz aplikuję krem matujący i przekazuję zalecenia do domu.",
+    2
+   ]
+  ]
  },
  "AU.61-01-21.01-SG": {
   "sections": [
@@ -4271,6 +4183,53 @@
    3,
    3,
    4
+  ],
+  "plan": [
+   [
+    "Mycie twarzy",
+    "Rozprowadzam mleczko z wyciągiem z melona delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem bezalkoholowym z wyciągiem z melona.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Płaskim pędzelkiem rozprowadzam peeling enzymatyczny na twarzy, omijając oczy i usta. Po upływie czasu zmywam go płatkami zwilżonymi wodą i osuszam skórę.",
+    "10 min na skórze"
+   ],
+   [
+    "Sollux",
+    "Zabezpieczam oczy okularami ochronnymi. W planie uwzględniam naświetlanie lampą Sollux z czerwonym filtrem z odległości 50 cm i kontrolę odczuć klientki.",
+    15
+   ],
+   [
+    "Serum",
+    "Opuszkami palców rozprowadzam zawartość ampułki odżywczej na twarzy, lekko wklepuję i pozostawiam do wchłonięcia.",
+    2
+   ],
+   [
+    "Masaż",
+    "Rozprowadzam liftingujący krem do masażu. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie. Usuwam nadmiar preparatu.",
+    15
+   ],
+   [
+    "Maska",
+    "W gumowej miseczce szpatułką mieszam maskę algową z kolagenem z wodą na gładką masę. Nakładam szpatułką na twarz. Po związaniu zdejmuję w jednym kawałku, usuwam resztki wilgotnymi płatkami.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem odżywczy i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "A.61-01-21.01-SG": {
@@ -4351,6 +4310,53 @@
    3,
    3,
    4
+  ],
+  "plan": [
+   [
+    "Mycie twarzy",
+    "Rozprowadzam mleczko z wyciągiem z melona delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem bezalkoholowym z wyciągiem z melona.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Płaskim pędzelkiem rozprowadzam peeling enzymatyczny na twarzy, omijając oczy i usta. Po upływie czasu zmywam go płatkami zwilżonymi wodą i osuszam skórę.",
+    "10 min na skórze"
+   ],
+   [
+    "Sollux",
+    "Zabezpieczam oczy okularami ochronnymi. W planie uwzględniam naświetlanie lampą Sollux z czerwonym filtrem z odległości 50 cm i kontrolę odczuć klientki.",
+    15
+   ],
+   [
+    "Serum",
+    "Opuszkami palców rozprowadzam zawartość ampułki odżywczej na twarzy, lekko wklepuję i pozostawiam do wchłonięcia.",
+    2
+   ],
+   [
+    "Masaż",
+    "Rozprowadzam liftingujący krem do masażu. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie. Usuwam nadmiar preparatu.",
+    15
+   ],
+   [
+    "Maska",
+    "W gumowej miseczce szpatułką mieszam maskę algową z kolagenem z wodą na gładką masę. Nakładam szpatułką na twarz. Po związaniu zdejmuję w jednym kawałku, usuwam resztki wilgotnymi płatkami.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem odżywczy i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "AU.61-01-20.06-SG": {
@@ -4426,6 +4432,58 @@
    3,
    3,
    4
+  ],
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Demakijaż ust",
+    "Świeżym płatkiem z płynem do demakijażu ust usuwam pomadkę od kącików w kierunku środka ust.",
+    1
+   ],
+   [
+    "Mycie",
+    "Rozprowadzam mleczko z kwasem hialuronowym na dekolcie, szyi i twarzy. Zmywam wilgotnymi płatkami, osuszam chustą.",
+    3
+   ],
+   [
+    "Tonizacja",
+    "Przecieram oczyszczone okolice płatkami z bezalkoholowym tonikiem z alantoiną.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Nakładam peeling z bromelainą i papainą na twarz, szyję i dekolt, omijając oczy i usta. Zmywam wodą.",
+    "10 min na skórze"
+   ],
+   [
+    "Ampułka",
+    "Wklepuję zawartość ampułki z kwasem hialuronowym i witaminami A i E w skórę twarzy, szyi i dekoltu.",
+    2
+   ],
+   [
+    "Masaż",
+    "Rozprowadzam nawilżającą oliwkę na twarzy, szyi i dekolcie. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie. Usuwam nadmiar preparatu.",
+    15
+   ],
+   [
+    "Maska",
+    "Pędzlem nakładam maskę kremową z masłem shea i kwasem hialuronowym na twarz, szyję i dekolt. Usuwam nadmiar zgodnie z instrukcją preparatu.",
+    "15 min na skórze"
+   ],
+   [
+    "Żel",
+    "Delikatnie wklepuję żel pod oczy.",
+    1
+   ]
   ]
  },
  "A.61-01-20.06-SG": {
@@ -4501,6 +4559,58 @@
    3,
    3,
    4
+  ],
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Demakijaż ust",
+    "Świeżym płatkiem z płynem do demakijażu ust usuwam pomadkę od kącików w kierunku środka ust.",
+    1
+   ],
+   [
+    "Mycie",
+    "Rozprowadzam mleczko z kwasem hialuronowym na dekolcie, szyi i twarzy. Zmywam wilgotnymi płatkami, osuszam chustą.",
+    3
+   ],
+   [
+    "Tonizacja",
+    "Przecieram oczyszczone okolice płatkami z bezalkoholowym tonikiem z alantoiną.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Nakładam peeling z bromelainą i papainą na twarz, szyję i dekolt, omijając oczy i usta. Zmywam wodą.",
+    "10 min na skórze"
+   ],
+   [
+    "Ampułka",
+    "Wklepuję zawartość ampułki z kwasem hialuronowym i witaminami A i E w skórę twarzy, szyi i dekoltu.",
+    2
+   ],
+   [
+    "Masaż",
+    "Rozprowadzam nawilżającą oliwkę na twarzy, szyi i dekolcie. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie. Usuwam nadmiar preparatu.",
+    15
+   ],
+   [
+    "Maska",
+    "Pędzlem nakładam maskę kremową z masłem shea i kwasem hialuronowym na twarz, szyję i dekolt. Usuwam nadmiar zgodnie z instrukcją preparatu.",
+    "15 min na skórze"
+   ],
+   [
+    "Żel",
+    "Delikatnie wklepuję żel pod oczy.",
+    1
+   ]
   ]
  },
  "AU.61-01-20.01-SG": {
@@ -4583,6 +4693,38 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Oczyszczenie dekoltu",
+    "Rozprowadzam żel oczyszczający antybakteryjny na dekolcie. Zmywam go chustą kosmetyczną zwilżoną wodą i delikatnie osuszam skórę.",
+    3
+   ],
+   [
+    "Tonizacja",
+    "Przecieram dekolt płatkami z tonikiem normalizującym ze spiruliną.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę dekoltu pod lampą lupą. Oceniam rozmieszczenie zmian i wykluczam przeciwwskazania.",
+    3
+   ],
+   [
+    "Peeling",
+    "Rozprowadzam peeling enzymatyczny pędzelkiem na skórze dekoltu. Po upływie czasu dokładnie zmywam go wodą, osuszam dekolt.",
+    "10 min na skórze"
+   ],
+   [
+    "Maska",
+    "W miseczce mieszam algi mikronizowane z wodą do uzyskania gęstej pasty bez grudek. Na dekolt nakładam wilgotną gazę i rozprowadzam na niej maskę. Zdejmuję ją z gazą, zmywam resztki wodą i osuszam skórę.",
+    "20 min na skórze"
+   ],
+   [
+    "Krem",
+    "Rozprowadzam krem normalizujący na dekolcie i delikatnie go wklepuję.",
+    2
+   ]
   ]
  },
  "A.61-01-20.01-SG": {
@@ -4665,6 +4807,38 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Oczyszczenie dekoltu",
+    "Rozprowadzam żel oczyszczający antybakteryjny na dekolcie. Zmywam go chustą kosmetyczną zwilżoną wodą i delikatnie osuszam skórę.",
+    3
+   ],
+   [
+    "Tonizacja",
+    "Przecieram dekolt płatkami z tonikiem normalizującym ze spiruliną.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę dekoltu pod lampą lupą. Oceniam rozmieszczenie zmian i wykluczam przeciwwskazania.",
+    3
+   ],
+   [
+    "Peeling",
+    "Rozprowadzam peeling enzymatyczny pędzelkiem na skórze dekoltu. Po upływie czasu dokładnie zmywam go wodą, osuszam dekolt.",
+    "10 min na skórze"
+   ],
+   [
+    "Maska",
+    "W miseczce mieszam algi mikronizowane z wodą do uzyskania gęstej pasty bez grudek. Na dekolt nakładam wilgotną gazę i rozprowadzam na niej maskę. Zdejmuję ją z gazą, zmywam resztki wodą i osuszam skórę.",
+    "20 min na skórze"
+   ],
+   [
+    "Krem",
+    "Rozprowadzam krem normalizujący na dekolcie i delikatnie go wklepuję.",
+    2
+   ]
   ]
  },
  "AU.61-01-19.06": {
@@ -4752,6 +4926,43 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Mycie twarzy",
+    "Rozprowadzam mleczko z kasztanowcem delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem z miłorzębem japońskim.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Płaskim pędzelkiem rozprowadzam peeling enzymatyczny na twarzy, omijając oczy i usta. Po upływie czasu zmywam go płatkami zwilżonymi wodą i osuszam skórę.",
+    "10 min na skórze"
+   ],
+   [
+    "Sonoforeza",
+    "Rozprowadzam żel do sonoforezy uszczelniający naczynka. Prowadzę głowicę wolnymi ruchami okrężnymi po skórze, kontrolując odczucia klientki. Usuwam pozostałości preparatu.",
+    10
+   ],
+   [
+    "Maska",
+    "W gumowej miseczce szpatułką mieszam maskę alginatową z wodą na gładką masę. Nakładam szpatułką na twarz. Po związaniu zdejmuję w jednym kawałku, usuwam resztki wilgotnymi płatkami.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem nawilżający z witaminami P i C i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "A.61-01-19.06": {
@@ -4839,6 +5050,43 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Mycie twarzy",
+    "Rozprowadzam mleczko z kasztanowcem delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem z miłorzębem japońskim.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Płaskim pędzelkiem rozprowadzam peeling enzymatyczny na twarzy, omijając oczy i usta. Po upływie czasu zmywam go płatkami zwilżonymi wodą i osuszam skórę.",
+    "10 min na skórze"
+   ],
+   [
+    "Sonoforeza",
+    "Rozprowadzam żel do sonoforezy uszczelniający naczynka. Prowadzę głowicę wolnymi ruchami okrężnymi po skórze, kontrolując odczucia klientki. Usuwam pozostałości preparatu.",
+    10
+   ],
+   [
+    "Maska",
+    "W gumowej miseczce szpatułką mieszam maskę alginatową z wodą na gładką masę. Nakładam szpatułką na twarz. Po związaniu zdejmuję w jednym kawałku, usuwam resztki wilgotnymi płatkami.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem nawilżający z witaminami P i C i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "AU.61-01-19.01": {
@@ -4914,6 +5162,58 @@
    3,
    3,
    4
+  ],
+  "plan": [
+   [
+    "Mycie twarzy",
+    "Rozprowadzam żel oczyszczający delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem bezalkoholowym.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Nakładam peeling, masuję okrężnie, zmywam wilgotnymi płatkami.",
+    3
+   ],
+   [
+    "Rozpulchnienie",
+    "Nakładam maskę borowinową, omijam oczy. Przykrywam folią kosmetyczną z zachowaniem swobody oddychania. Po upływie czasu zdejmuję folię i zmywam maskę.",
+    "15 min na skórze"
+   ],
+   [
+    "Oczyszczanie manualne",
+    "Zakładam jednorazowe rękawiczki. Przez sterylne gaziki usuwam zaskórniki. Zużyte materiały odkładam do właściwego pojemnika.",
+    15
+   ],
+   [
+    "Dezynfekcja",
+    "Przecieram skórę preparatem do dezynfekcji skóry twarzy. Zachowuję wymagany czas kontaktu i czekam do całkowitego wyschnięcia.",
+    "wg instrukcji"
+   ],
+   [
+    "Darsonwalizacja",
+    "Informuję o możliwym mrowieniu. Na suchej skórze przesuwam pelotę grzybkową ruchami kolistymi, bez odrywania. Dostosowuję natężenie do odczuć klientki.",
+    5
+   ],
+   [
+    "Sonoforeza",
+    "Rozprowadzam serum do sonoforezy. Prowadzę głowicę wolnymi ruchami okrężnymi po skórze, kontrolując odczucia klientki. Usuwam pozostałości preparatu.",
+    10
+   ],
+   [
+    "Krem",
+    "Rozprowadzam krem na twarzy i wklepuję opuszkami palców.",
+    2
+   ]
   ]
  },
  "A.61-01-19.01": {
@@ -4989,6 +5289,58 @@
    3,
    3,
    4
+  ],
+  "plan": [
+   [
+    "Mycie twarzy",
+    "Rozprowadzam żel oczyszczający delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem bezalkoholowym.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Nakładam peeling, masuję okrężnie, zmywam wilgotnymi płatkami.",
+    3
+   ],
+   [
+    "Rozpulchnienie",
+    "Nakładam maskę borowinową, omijam oczy. Przykrywam folią kosmetyczną z zachowaniem swobody oddychania. Po upływie czasu zdejmuję folię i zmywam maskę.",
+    "15 min na skórze"
+   ],
+   [
+    "Oczyszczanie manualne",
+    "Zakładam jednorazowe rękawiczki. Przez sterylne gaziki usuwam zaskórniki. Zużyte materiały odkładam do właściwego pojemnika.",
+    15
+   ],
+   [
+    "Dezynfekcja",
+    "Przecieram skórę preparatem do dezynfekcji skóry twarzy. Zachowuję wymagany czas kontaktu i czekam do całkowitego wyschnięcia.",
+    "wg instrukcji"
+   ],
+   [
+    "Darsonwalizacja",
+    "Informuję o możliwym mrowieniu. Na suchej skórze przesuwam pelotę grzybkową ruchami kolistymi, bez odrywania. Dostosowuję natężenie do odczuć klientki.",
+    5
+   ],
+   [
+    "Sonoforeza",
+    "Rozprowadzam serum do sonoforezy. Prowadzę głowicę wolnymi ruchami okrężnymi po skórze, kontrolując odczucia klientki. Usuwam pozostałości preparatu.",
+    10
+   ],
+   [
+    "Krem",
+    "Rozprowadzam krem na twarzy i wklepuję opuszkami palców.",
+    2
+   ]
   ]
  },
  "AU.61-01-18.06": {
@@ -5077,6 +5429,58 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Tonizacja",
+    "Przecieram skórę płatkami zwilżonymi tonikiem bezalkoholowym.",
+    null
+   ],
+   [
+    "Baza",
+    "Wklepuję bazę nawilżającą opuszkami palców.",
+    null
+   ],
+   [
+    "Korektor",
+    "Małym pędzelkiem nakładam żółty korektor na zasinienia pod oczami.",
+    null
+   ],
+   [
+    "Podkład",
+    "Gąbką rozprowadzam jasnoróżowy podkład od środka twarzy na zewnątrz.",
+    null
+   ],
+   [
+    "Puder",
+    "Dużym pędzlem utrwalam podkład pudrem transparentnym.",
+    null
+   ],
+   [
+    "Cienie",
+    "Pędzelkami nakładam chłodne cienie. Jasny w wewnętrznym kąciku, ciemny w zewnętrznym. Rozcieram granice.",
+    null
+   ],
+   [
+    "Kreska",
+    "Czarnym eyelinerem prowadzę kreskę przy nasadzie górnych rzęs.",
+    null
+   ],
+   [
+    "Rzęsy",
+    "Jednorazową szczoteczką nakładam czarny tusz od nasady po końce rzęs.",
+    null
+   ],
+   [
+    "Róż",
+    "Skośnym pędzlem nakładam róż różowobrązowy na kości policzkowe w kierunku skroni.",
+    null
+   ],
+   [
+    "Usta",
+    "Obrysowuję usta czerwoną konturówką. Pędzelkiem wypełniam kontur czerwoną pomadką.",
+    null
+   ]
   ]
  },
  "A.61-01-18.06": {
@@ -5165,6 +5569,58 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Tonizacja",
+    "Przecieram skórę płatkami zwilżonymi tonikiem bezalkoholowym.",
+    null
+   ],
+   [
+    "Baza",
+    "Wklepuję bazę nawilżającą opuszkami palców.",
+    null
+   ],
+   [
+    "Korektor",
+    "Małym pędzelkiem nakładam żółty korektor na zasinienia pod oczami.",
+    null
+   ],
+   [
+    "Podkład",
+    "Gąbką rozprowadzam jasnoróżowy podkład od środka twarzy na zewnątrz.",
+    null
+   ],
+   [
+    "Puder",
+    "Dużym pędzlem utrwalam podkład pudrem transparentnym.",
+    null
+   ],
+   [
+    "Cienie",
+    "Pędzelkami nakładam chłodne cienie. Jasny w wewnętrznym kąciku, ciemny w zewnętrznym. Rozcieram granice.",
+    null
+   ],
+   [
+    "Kreska",
+    "Czarnym eyelinerem prowadzę kreskę przy nasadzie górnych rzęs.",
+    null
+   ],
+   [
+    "Rzęsy",
+    "Jednorazową szczoteczką nakładam czarny tusz od nasady po końce rzęs.",
+    null
+   ],
+   [
+    "Róż",
+    "Skośnym pędzlem nakładam róż różowobrązowy na kości policzkowe w kierunku skroni.",
+    null
+   ],
+   [
+    "Usta",
+    "Obrysowuję usta czerwoną konturówką. Pędzelkiem wypełniam kontur czerwoną pomadką.",
+    null
+   ]
   ]
  },
  "AU.62-01-26.06-SG": {
@@ -5795,6 +6251,53 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Demakijaż ust",
+    "Świeżym płatkiem z płynem do demakijażu ust usuwam pomadkę od kącików w kierunku środka ust.",
+    1
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam mleczko z arniką górską delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem z miłorzębem japońskim.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Płaskim pędzelkiem rozprowadzam peeling kremowy z bromelainą na twarzy, omijając oczy i usta. Po upływie czasu zmywam go płatkami zwilżonymi wodą i osuszam skórę.",
+    "10 min na skórze"
+   ],
+   [
+    "Jonoforeza",
+    "Uwzględniam ampułkę z chlorkiem wapnia i elektrody z podkładami. Prowadzę elektrodę bez odrywania od skóry, pytam klientkę o odczucia.",
+    10
+   ],
+   [
+    "Maska",
+    "W gumowej miseczce szpatułką mieszam maskę alginatową z rutyną i kwasem hialuronowym z wodą na gładką masę. Nakładam szpatułką na twarz. Po związaniu zdejmuję w jednym kawałku, usuwam resztki wilgotnymi płatkami.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem nawilżający z witaminą K i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "A.61-01-18.01": {
@@ -5875,6 +6378,63 @@
    3,
    3,
    4
+  ],
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Demakijaż ust",
+    "Świeżym płatkiem z płynem do demakijażu ust usuwam pomadkę od kącików w kierunku środka ust.",
+    1
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam mleczko kosmetyczne delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem z kompleksem liftingującym.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Płaskim pędzelkiem rozprowadzam peeling kremowy z bromelainą na twarzy, omijając oczy i usta. Po upływie czasu zmywam go płatkami zwilżonymi wodą i osuszam skórę.",
+    "10 min na skórze"
+   ],
+   [
+    "Serum",
+    "Opuszkami palców rozprowadzam serum żelowe z kolagenem i kwasem hialuronowym na twarzy, lekko wklepuję i pozostawiam do wchłonięcia.",
+    2
+   ],
+   [
+    "Masaż",
+    "Rozprowadzam krem tłusty. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie. Usuwam nadmiar preparatu.",
+    15
+   ],
+   [
+    "Ochrona",
+    "Nakładam warstwę kremu tłustego. Oczy osłaniam płatkami, twarz wilgotną gazą, pozostawiając drożne otwory nosowe.",
+    3
+   ],
+   [
+    "Maska gipsowa",
+    "W miseczce szpatułką rozrabiam proszek z wodą na gładką masę. Nakładam na gazę, pozostawiając odsłonięte nozdrza. Po ostygnięciu zdejmuję odlew w całości i zmywam resztki.",
+    "25 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem półtłusty z filtrem UV i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "A.61-01-17.06": {
@@ -5970,6 +6530,43 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam żel myjący z kwasem migdałowym delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Przygotowanie",
+    "Wyjaśniam przebieg i możliwe odczucia. Zakładam rękawiczki jednorazowe i zabezpieczam usta wazeliną kosmetyczną.",
+    null
+   ],
+   [
+    "Peeling",
+    "W planie wpisuję aplikację kwasu migdałowego pędzelkiem na twarz. Czas pozostawienia określa instrukcja konkretnego preparatu.",
+    null
+   ],
+   [
+    "Neutralizacja",
+    "Nakładam neutralizator płatkiem kosmetycznym i zmywam wodą.",
+    null
+   ],
+   [
+    "Ochrona",
+    "Delikatnie wklepuję krem ochronny SPF 30.",
+    null
+   ]
   ]
  },
  "A.61-01-17.01": {
@@ -6050,6 +6647,53 @@
    3,
    3,
    4
+  ],
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam mleczko kosmetyczne delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem bezalkoholowym.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Pędzelkiem rozprowadzam peeling enzymatyczny na twarzy, omijając oczy. Zmywam wodą i osuszam skórę.",
+    "5 min na skórze"
+   ],
+   [
+    "Serum",
+    "Opuszkami palców delikatnie wklepuję serum nawilżające na okolice oczu.",
+    2
+   ],
+   [
+    "Masaż",
+    "Nakładam kolagenowy krem do masażu. W okolicy oczu wykonuję delikatne głaskanie, rozcieranie, ugniatanie i oklepywanie. Nie uciskam gałek ocznych.",
+    5
+   ],
+   [
+    "Maska",
+    "Mieszam szpatułką maskę algową do okolic oczu z wodą na jednolitą masę. Nakładam na okolicę oczu zgodnie z przeznaczeniem preparatu. Po związaniu zdejmuję w całości.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem nawilżający na dzień i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "A.61-01-16.08": {
@@ -6137,6 +6781,48 @@
    3,
    5,
    5
+  ],
+  "plan": [
+   [
+    "Wywiad",
+    "Pytam o oczekiwania, leki, alergie i przeciwwskazania do zabiegu. Proszę o zdjęcie biżuterii, zabezpieczam włosy i odzież.",
+    null
+   ],
+   [
+    "Demakijaż",
+    "Osobnymi płatkami z mleczkiem oczyszczam oczy. Mleczko z miłorzębem rozprowadzam na twarzy, usuwam wilgotnymi płatkami.",
+    null
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem z witaminą C.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Płaskim pędzelkiem rozprowadzam peeling enzymatyczny z papainą na twarzy, omijając oczy i usta. Po upływie czasu zmywam go płatkami zwilżonymi wodą i osuszam skórę.",
+    "10 min na skórze"
+   ],
+   [
+    "Jonoforeza",
+    "Uwzględniam ampułkę z jonami wapnia. Kontroluję odczucia klienta. Szczegóły uzupełniam w osobnej rubryce na stronie 8.",
+    10
+   ],
+   [
+    "Maska",
+    "Nakładam pędzlem maskę kremową, omijam oczy i usta. Usuwam ją płatkami kosmetycznymi.",
+    "15 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam łagodzący krem aloesowy i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "A.61-01-16.05": {
@@ -6235,6 +6921,68 @@
    4,
    4,
    5
+  ],
+  "plan": [
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam żel do skóry tłustej delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem normalizującym.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Nakładam peeling, masuję kolistymi ruchami i zmywam wodą.",
+    3
+   ],
+   [
+    "Rozpulchnienie",
+    "Nakładam kremową maskę rozpulchniającą. W planie uwzględniam wapozon. Następnie usuwam maskę.",
+    "15 min pracy wapozonu"
+   ],
+   [
+    "Oczyszczanie manualne",
+    "Zakładam jednorazowe rękawiczki. Przez sterylne gaziki usuwam zaskórniki. Zużyte materiały odkładam do właściwego pojemnika.",
+    15
+   ],
+   [
+    "Dezynfekcja",
+    "Przecieram skórę preparatem do dezynfekcji skóry twarzy. Zachowuję wymagany czas kontaktu i czekam do całkowitego wyschnięcia.",
+    "wg instrukcji"
+   ],
+   [
+    "Darsonwalizacja",
+    "Informuję o możliwym mrowieniu. Na suchej skórze przesuwam pelotę grzybkową ruchami kolistymi, bez odrywania. Dostosowuję natężenie do odczuć klientki.",
+    5
+   ],
+   [
+    "Sonoforeza",
+    "Rozprowadzam żel normalizujący. Prowadzę głowicę wolnymi ruchami okrężnymi po skórze, kontrolując odczucia klientki. Usuwam pozostałości preparatu.",
+    10
+   ],
+   [
+    "Maska",
+    "Rozrabiam zieloną glinkę z wodą w miseczce. Pędzlem nakładam ją na twarz, omijając oczy i usta. Zmywam wodą i osuszam skórę.",
+    "15 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem do skóry tłustej i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "A.61-01-16.01": {
@@ -6315,6 +7063,53 @@
    3,
    3,
    4
+  ],
+  "plan": [
+   [
+    "Demakijaż",
+    "Zamknięte oczy oczyszczam osobnymi płatkami z mleczkiem, z góry na dół. Mleczko rozprowadzam na twarzy i zmywam wilgotnymi płatkami.",
+    null
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem nawilżającym.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Płaskim pędzelkiem rozprowadzam peeling enzymatyczny na twarzy, omijając oczy i usta. Po upływie czasu zmywam go płatkami zwilżonymi wodą i osuszam skórę.",
+    "10 min na skórze"
+   ],
+   [
+    "Serum",
+    "Opuszkami palców rozprowadzam serum nawilżająco-liftingujące na twarzy, lekko wklepuję i pozostawiam do wchłonięcia.",
+    2
+   ],
+   [
+    "Sonoforeza",
+    "Rozprowadzam żel do ultradźwięków. Prowadzę głowicę wolnymi ruchami okrężnymi po skórze, kontrolując odczucia klientki. Usuwam pozostałości preparatu.",
+    10
+   ],
+   [
+    "Masaż",
+    "Rozprowadzam olejek do masażu. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie. Usuwam nadmiar preparatu.",
+    15
+   ],
+   [
+    "Maska",
+    "W gumowej miseczce szpatułką mieszam maskę alginatową z wodą na gładką masę. Nakładam szpatułką na twarz. Po związaniu zdejmuję w jednym kawałku, usuwam resztki wilgotnymi płatkami.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem odżywczo-regenerujący i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "A.61-01-15.08": {
@@ -6480,6 +7275,63 @@
    3,
    4,
    4
+  ],
+  "plan": [
+   [
+    "Przygotowanie",
+    "Przygotowuję i dezynfekuję aparaturę. Myję i dezynfekuję dłonie.",
+    3
+   ],
+   [
+    "Demakijaż oczu",
+    "Nasączam osobne płatki płynem do demakijażu oczu. Przykładam do zamkniętych powiek, czekam na rozpuszczenie tuszu. Zmywam go z góry na dół, bez tarcia. Zmieniam płatki do czystości.",
+    2
+   ],
+   [
+    "Mycie twarzy",
+    "Rozprowadzam mleczko do skóry suchej delikatnymi ruchami kolistymi. Zmywam płatkami zwilżonymi wodą i osuszam twarz jednorazową chusteczką.",
+    2
+   ],
+   [
+    "Tonizacja",
+    "Przecieram twarz świeżymi płatkami zwilżonymi tonikiem nawilżającym.",
+    1
+   ],
+   [
+    "Diagnoza",
+    "Oglądam skórę pod lampą lupą. Oceniam jej cechy i zmiany. Porównuję je z wywiadem i sprawdzam przeciwwskazania do dalszych etapów.",
+    3
+   ],
+   [
+    "Peeling",
+    "Płaskim pędzelkiem rozprowadzam peeling enzymatyczny na twarzy, omijając oczy i usta. Po upływie czasu zmywam go płatkami zwilżonymi wodą i osuszam skórę.",
+    "10 min na skórze"
+   ],
+   [
+    "Serum",
+    "Opuszkami palców rozprowadzam serum łagodząco-nawilżające na twarzy, lekko wklepuję i pozostawiam do wchłonięcia.",
+    2
+   ],
+   [
+    "Sonoforeza",
+    "Rozprowadzam żel do ultradźwięków. Prowadzę głowicę wolnymi ruchami okrężnymi po skórze, kontrolując odczucia klientki. Usuwam pozostałości preparatu.",
+    10
+   ],
+   [
+    "Masaż",
+    "Rozprowadzam krem do masażu. Wykonuję kolejno głaskanie, rozcieranie, ugniatanie, oklepywanie, wibrację i końcowe głaskanie. Usuwam nadmiar preparatu.",
+    15
+   ],
+   [
+    "Maska",
+    "W gumowej miseczce szpatułką mieszam łagodząco-nawilżającą maskę algową z wodą na gładką masę. Nakładam szpatułką na twarz. Po związaniu zdejmuję w jednym kawałku, usuwam resztki wilgotnymi płatkami.",
+    "20 min na skórze"
+   ],
+   [
+    "Kremy",
+    "Delikatnie wklepuję krem pod oczy. Na twarz nakładam krem do skóry suchej i lekko go wmasowuję.",
+    2
+   ]
   ]
  },
  "A.61-01-15.01": {

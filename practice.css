@@ -73,3 +73,13 @@ body:has(#workbook[open]){overflow:hidden}
  #workbook .wbUnder [data-do=key]{grid-column:span 1}
 }
 #workbook [aria-label="Część rozwiązania"]{display:block;width:100%;max-width:100%;margin:8px 0;color:#095742;background:white;font-size:16px}
+#workbook .wbPlan{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 8px;background:#e3f8ef;color:#07543f}
+#workbook .wbPlan button,#planReader button{border:0;border-radius:10px;background:#08674e;color:#fff;padding:8px;font:bold 14px system-ui}
+#workbook .wbPlan small{font-size:13px}
+#planReader{padding:0;width:min(620px,96vw);max-height:92dvh;background:#f8fffb;color:#144536;border:0;border-radius:16px;overscroll-behavior:contain;font:16px/1.5 system-ui}
+#planReader::backdrop{background:#1b152d80}
+#planReader header{position:sticky;top:0;background:#def6eb;display:flex;align-items:center;justify-content:space-between;padding:12px}
+#planReader div{padding:15px}
+#planReader h3,#planReader h4{color:#09533e;margin:16px 0 6px}
+#planReader p{margin:4px 0 15px}
+#planReader small{display:block;color:#426459}

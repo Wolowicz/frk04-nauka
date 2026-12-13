@@ -47,6 +47,12 @@ function comparison(on){
  for(const t of texts)create(mine,'p',t.text);
  if(state.notes[state.page])create(mine,'p',state.notes[state.page]);
  if(model){
+  if(!model.length){
+   const part=plans.get(state.page);
+   create(answer,'b',planLocation(part));
+   create(answer,'p','To miejsce na dalszy ciąg. Otwórz „Regułki i cały plan”, aby sprawdzić swój wpis z całym wzorem.');
+   return;
+  }
   create(answer,'b','Wzór · strona '+(state.page+1));
   pageCopy(answer,model);
   const refMarks=model.filter(it=>!it.text);
@@ -82,7 +88,106 @@ function onHold(button,change){
  button.addEventListener('keyup',e=>{if([' ','Enter'].includes(e.key))end()});
  return end;
 }
+let plans=new Map();
+const initialLink=new URLSearchParams(location.search);
+const planTime=t=>typeof t==='number'?t+' min':t;
+function paginatePlan(){
+ plans=new Map();
+ const rows=data.example.plan;
+ if(!rows)return;
+ const ctx=document.createElement('canvas').getContext('2d');
+ const pages=[];
+ data.pages.forEach((p,i)=>{
+  const boxes=p.boxes.filter(b=>b[3]>45).sort((a,b)=>a[0]-b[0]);
+  if(boxes.length>=2&&data.example.sections[data.example.map[i-2]]?.[0]==='Plan zabiegu')pages.push({i,p,boxes});
+ });
+ let start=0;
+ for(const {i,p,boxes} of pages){
+  const cellH=Math.min(...boxes.map(b=>b[3]))*p.h/100;
+  const items=boxes.map(rect=>({page:i,rect,text:'',parts:[]}));
+  const from=start;
+  let y=0;
+  while(start<rows.length){
+   const [label,body,time]=rows[start],duration=planTime(time);
+   const values=[(start+1)+'. '+label,body];
+   if(boxes.length===3)values.push(duration||'');
+   else if(duration)values[1]+=' ('+duration+')';
+   const cells=values.map((text,j)=>wrapText(ctx,text,boxes[j][2]*p.w/100-12,22));
+   const h=Math.max(...cells.map(lines=>lines.length))*26+16;
+   if(y+h>cellH)break;
+   items.forEach((item,j)=>{
+    item.text+=(item.text?'\n\n':'')+values[j];
+    item.parts.push({y,lines:cells[j],h});
+   });
+   y+=h;start++;
+  }
+  plans.set(i,{items:y?items:[],first:pages[0].i,from,to:start,last:i});
+ }
+ const last=[...plans.keys()].filter(i=>plans.get(i).items.length).pop();
+ for(const part of plans.values())part.last=last;
+}
+function drawPlanColumn(ctx,item,width){
+ ctx.font='500 22px Arial';ctx.textBaseline='top';
+ for(const {lines,y,h} of item.parts){
+  lines.forEach((line,j)=>ctx.fillText(line,6,y+7+26*j,width-12));
+  ctx.fillStyle='#b4d7c9';ctx.fillRect(0,y+h-1,width,1);ctx.fillStyle='#006a48';
+ }
+}
+function planLocation(part){
+ return part.first===part.last?'Cały wzór na str. '+(part.first+1):'Wzór na str. '+(part.first+1)+'–'+(part.last+1);
+}
+function showPlan(){
+ const el=document.createElement('dialog');
+ el.id='planReader';
+ el.innerHTML='<header><b>Regułki i cały plan</b><button type="button">Zamknij</button></header><div></div>';
+ const body=el.querySelector('div');
+ const add=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;body.append(n)};
+ add('small',code+' · '+planLocation(plans.get(state.page)));
+ add('h3','Jak opisać czynność?');
+ add('p','Co robię? Czym i gdzie? Jakim ruchem? Jak długo? Jak kończę etap? Przy masce podaj osobno czas pozostawienia na skórze i sposób usunięcia.');
+ const records=data.example.plan;
+ add('h3','Co zwykle się powtarza?');
+ add('p','Przed zabiegiem sprawdzam w wywiadzie alergie i przeciwwskazania. Przygotowuję stanowisko, dbam o higienę rąk, zabezpieczam włosy i odzież. Jeśli jest osobna karta przygotowania, zapisuję to tam.');
+ if(records.some(([label])=>/demakijaż/i.test(label))){
+  add('h3','Demakijaż krok po kroku');
+  add('p','Oczy. Osobny płatek na każde oko. Przykładam płatek z odpowiednim preparatem do zamkniętej powieki. Czekam, aż tusz się rozpuści. Zmywam go z góry na dół, bez tarcia. Zmieniam zabrudzone płatki.');
+  add('p','Usta z pomadką. Używam świeżego płatka i płynu do ust. Prowadzę płatek od kącików do środka.');
+  add('p','Twarz. Delikatnymi ruchami kolistymi rozprowadzam preparat z karty pobrania. Jeśli wymaga zmycia, usuwam go płatkami zwilżonymi wodą i osuszam skórę. Tonik służy do tonizacji po oczyszczeniu.');
+ }else if(records[0][0].includes('dekoltu')){
+  add('p','W tym zadaniu pracuję na dekolcie. Opisuję oczyszczenie dekoltu, bez dopisywania demakijażu oczu i ust.');
+ }else if(records[0][0]==='Tonizacja'){
+  add('p','To zadanie dotyczy makijażu. Zaczynam od tonizacji i przygotowania skóry pod makijaż.');
+ }else add('p','Gdy opis nie wskazuje na makijaż, dobieram mycie do stanu skóry. Nie dopisuję automatycznie usuwania tuszu ani pomadki.');
+ const has=pattern=>records.some(([label])=>pattern.test(label));
+ if(has(/diagnoza/i)){
+  add('h3','Diagnoza i dobór zabiegu');
+  add('p','Podaj sprzęt, obserwowane cechy i wniosek. Przykład zapisu do uzupełnienia „Oglądam skórę pod lampą lupą. Widzę … . Na tej podstawie rozpoznaję … . Sprawdzam, czy mogę wykonać … ”.');
+ }
+ if(has(/peeling|maska|maski/i)){
+  add('h3','Peeling i maska');
+  add('p','Peeling. Nazwij rodzaj i sposób aplikacji. Przy enzymatycznym podaj, ile czasu pozostaje na skórze. Przy ziarnistym opisz ruchy i czas masowania. Zapisz sposób usunięcia preparatu.');
+  if(has(/maska|maski/i))add('p','Maska. Wpisz, z czym i czym ją rozrabiasz, gdzie ją nakładasz i na ile minut. Wskaż sposób zdjęcia. Alginat po związaniu zdejmuję w całości, a glinkę zmywam. Uwzględniam instrukcję wybranej maski.');
+ }
+ if(has(/masaż/i))add('p','Masaż. Podaj okolicę, preparat poślizgowy, kolejność technik, czas pracy i sposób usunięcia nadmiaru preparatu. Dobierz techniki do okolicy wskazanej w zadaniu.');
+ if(has(/sonoforeza|darsonwalizacja|jonoforeza|kawitacyjny|sollux/i))add('p','Aparatura. Wymień aparat i końcówkę, przygotowanie skóry, sposób pracy i czas. Opisz, jak sprawdzasz odczucia klientki lub klienta. Parametry z jednego arkusza nie są uniwersalne.');
+ add('h3','Zakończenie');
+ add('p','Na końcu sprawdzam zgodność z kartą pobrania. Serum, maskę i kremy uwzględniam zgodnie z poleceniem. Zalecenia domowe wpisuję do przeznaczonej na nie rubryki.');
+ add('h3','Przykładowa odpowiedź do tabeli');
+ add('small','Opracowanie do nauki na podstawie klucza CKE. Podane czasy to przykłady dla tego zadania. Nie każdy czas jest punktowany.');
+ let page;
+ records.forEach(([label,text,time],i)=>{
+  const n=[...plans].find(([,part])=>part.from<=i&&i<part.to)?.[0];
+  if(n!==undefined&&n!==page){page=n;add('h4','Strona '+(n+1))}
+  add('b',(i+1)+'. '+label+(time?' · '+planTime(time):''));
+  add('p',text);
+ });
+ el.querySelector('button').onclick=()=>el.close();
+ el.onclose=()=>el.remove();
+ document.body.append(el);el.showModal();
+}
+
 function sampleItems(){
+ if(plans.has(state.page))return plans.get(state.page).items;
  return data.example.overlay?.[state.page+1]?.map(([rect,value])=>({rect,text:value==='X'?'':value,page:state.page}));
 }
 function fillExample(host,item,index=data.example.map[state.page-2]??0){
@@ -100,7 +205,8 @@ function fillExample(host,item,index=data.example.map[state.page-2]??0){
  const list=document.createElement('ol');
  const options=sampleItems()?.filter(x=>x.text);
  const hit=item&&options?.find(x=>contains(x.rect,item.rect[0]+item.rect[2]/2,item.rect[1]+item.rect[3]/2));
- const values=hit?[hit.text]:lines;
+ const part=plans.get(state.page);
+ const values=hit?[hit.text]:part?data.example.plan.map(([l,t,d])=>l+(d?' · '+planTime(d):'')+'\n'+t):lines;
  for(const value of values){
   const li=document.createElement('li');li.textContent=value;list.append(li);
  }
@@ -114,6 +220,17 @@ function displayExample(on){
  preview=on;
  const panel=$('.wbExample');if(!panel||!src||isKey)return;
  const drawing=on&&!comparing&&sampleItems();
+ if(on&&drawing&&!drawing.length){
+  panel.hidden=false;$('.wbCompare').hidden=true;
+  const part=plans.get(state.page);
+  panel.textContent=planLocation(part)+'. Tu jest miejsce na dalszy ciąg. Wszystkie etapy wzoru zmieściły się wcześniej.';
+  if(locked){
+   const jump=document.createElement('button');jump.textContent='Pokaż od początku';
+   jump.onclick=e=>{e.stopPropagation();move(part.first,true)};
+   panel.append(document.createElement('br'),jump);
+  }
+  $('.wbPeek').setAttribute('aria-pressed','true');$('.wbLock').textContent=locked?'Moje':'Pokaż wzór';return;
+ }
  panel.hidden=!on||!!drawing;$('.wbCompare').hidden=!comparing||on;
  if(on&&!drawing)fillExample(panel);
  if(drawing)render($('.wbPaper'),src,sheet(),state.page,false,drawing);
@@ -146,10 +263,9 @@ editor.onclose=()=>{
  if(editor.returnValue==='save'&&value)state.items.push({...editItem,text:value});
  save();paint();
 };
-function paintText(ctx,t,w,h){
- let size=Math.max(9,Math.min(24,h*.78)),lines;
- do{
-  ctx.font='500 '+size+'px Arial';lines=[];
+function wrapText(ctx,t,w,size){
+ ctx.font='500 '+size+'px Arial';
+ const lines=[];
   for(const block of t.split('\n')){
    let line='';
    for(const word of block.split(/\s+/)){
@@ -162,6 +278,12 @@ function paintText(ctx,t,w,h){
    }
    lines.push(line);
   }
+ return lines;
+}
+function paintText(ctx,t,w,h){
+ let size=Math.max(9,Math.min(24,h*.78)),lines;
+ do{
+  lines=wrapText(ctx,t,w,size);
   if(lines.length*size*1.14<=h||size<=10)break;
   size-=1;
  }while(true);
@@ -181,7 +303,8 @@ function render(canvas,img,p,index,guide,example=null){
  for(const item of (example||state.items).filter(i=>i.page===index)){
   const [x,y,w,h]=item.rect;
   ctx.save();ctx.translate(x*sx,y*sy);ctx.strokeStyle=ctx.fillStyle=example?'#006a48':'#153d92';ctx.lineWidth=3;
-  if(item.path){
+  if(item.parts)drawPlanColumn(ctx,item,w*sx);
+  else if(item.path){
    ctx.beginPath();for(const [a,b] of item.path)ctx.lineTo((a-x)*sx,(b-y)*sy);ctx.stroke();
   }else if(item.text){
    ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillRect(0,0,w*sx,h*sy);ctx.fillStyle=example?'#006a48':'#153d92';
@@ -250,7 +373,7 @@ function review(){
   b.onclick=()=>{state.marks[k]=(v+1)%3;save();review()};wrap.querySelector('div').append(b);
  });
 }
-async function showPage(keepComparison=false){
+async function showPage(keepComparison=false,keepExample=false){
  stopPeek();
  comparison(false);
  $('.wbPaper').style.pointerEvents='';
@@ -268,14 +391,17 @@ async function showPage(keepComparison=false){
  canvas.style.cursor=isKey?'default':'crosshair';canvas.style.width=zoom+'%';
  canvas.style.touchAction=!isKey&&tool==='pen'?'none':'pan-x pan-y pinch-zoom';
  canvas.width=p.w;canvas.height=p.h;
+ const part=plans.get(state.page),bar=$('.wbPlan');
+ bar.hidden=isKey||!part;
+ if(part)bar.querySelector('small').textContent=planLocation(part);
  $('.wbContent').scrollTo(0,0);review();
  $('.wbNotes').hidden=isKey;$('.wbNotes textarea').value=state.notes[state.page]||'';
  const img=await image(p);if(rev!==revision)return;
- src=img;$('[data-do=compare]').disabled=false;$('.wbPeek').disabled=$('.wbLock').disabled=isKey;if(isKey)canvas.getContext('2d').drawImage(img,0,0);else {paint();if(keepComparison)comparison(true)}
+ src=img;$('[data-do=compare]').disabled=false;$('.wbPeek').disabled=$('.wbLock').disabled=isKey;if(isKey)canvas.getContext('2d').drawImage(img,0,0);else {paint();if(keepComparison)comparison(true);else if(keepExample){locked=true;displayExample(true)}}
 }
-function move(n){
+function move(n,keepExample=false){
  if(isKey)ki=n;else state.page=n;
- save();showPage(comparing);
+ save();showPage(comparing,keepExample);
 }
 async function pdf(btn){
  const frames=[],c=document.createElement('canvas'),start=code,d=data;
@@ -305,7 +431,7 @@ function start(){
  comparing=false;modal.classList.remove('comparing');
  modal.innerHTML='<div class="wbBar wbTop"><b>'+code+'</b><small class="wbStatus">Zapis lokalny</small><button data-do="close">Zamknij</button></div>'+
  '<div class="wbBar wbTools">'+Object.entries({auto:'Auto',x:'X',text:'Tekst',free:'Wstaw',pen:'Rysuj',erase:'Gumka'}).map(([v,t])=>'<button data-tool="'+v+'">'+t+'</button>').join('')+'<button data-do="undo">Cofnij wpis</button></div>'+
- '<div class="wbContent"><p class="wbHelp"></p><p class="wbWarning" hidden>Tekst wychodzi poza pole. Skróć go lub użyj dodatkowej odpowiedzi pod stroną.</p>'+
+ '<div class="wbPlan" hidden><button data-do="plan">Regułki i cały plan</button><small></small></div><div class="wbContent"><p class="wbHelp"></p><p class="wbWarning" hidden>Tekst wychodzi poza pole. Skróć go lub użyj dodatkowej odpowiedzi pod stroną.</p>'+
  '<canvas class="wbPaper" aria-label="Strona arkusza"></canvas><div class="wbKey"></div>'+
  '<details class="wbMore wbNotes"><summary>Dodatkowa odpowiedź do strony</summary><p>Możesz tu rozpisać etapy zabiegu, jeśli zadanie wymaga pracy na stanowisku. Sam zabieg przećwicz osobno.</p><textarea maxlength="3500" rows="8" style="width:100%;font-size:16px" aria-label="Odpowiedź opisowa"></textarea></details>'+
  '<div class="wbMore"><a href="'+window.practiceIndex.find(a=>a[3]===code)[2]+'" target="_blank" rel="noopener">Oryginalny arkusz i klucz</a> · <button data-do="reset">Wyczyść próbę</button></div></div>'+
@@ -332,6 +458,7 @@ function start(){
 modal.onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.classList.contains('wbPeek'))return;
+ if(b.dataset.do==='plan')return showPlan();
  if(b.dataset.do==='lock'){if(comparing)comparison(false);locked=!locked;displayExample(locked);return}
  if(b.dataset.do!=='zoom')stopPeek();
  if(b.dataset.tool)return choose(b.dataset.tool);
@@ -349,8 +476,13 @@ modal.onclick=e=>{
 };
 window.sheetReady=(id,payload)=>{
  if(id!==code||!modal.open)return;
- data=payload;state=fresh();
+ data=payload;paginatePlan();state=fresh();
  try{Object.assign(state,JSON.parse(localStorage.getItem(key())))}catch{}
+ const linkedPage=Number(initialLink.get('strona'));
+ if(initialLink.get('arkusz')?.toUpperCase()===id&&Number.isInteger(linkedPage)&&linkedPage>=1&&linkedPage<=data.pages.length){
+  state.page=linkedPage-1;
+  initialLink.delete('strona');
+ }
  state.page=Math.min(state.page,data.pages.length-1);
  zoom=100;isKey=false;ki=0;start();
 };
@@ -360,7 +492,7 @@ window.openPractice=id=>{
  modal.innerHTML='<div class="wbBar"><b>'+id+'</b><button data-do="close">Zamknij</button></div><p class="wbHelp">Wczytuję arkusz…</p>';
  if(!modal.open)modal.showModal();
  loader?.remove();loader=document.createElement('script');
- loader.src='sheets/'+code+'.js?v=examples1';
+ loader.src='sheets/'+code+'.js?v=plans2';
  loader.onerror=()=>{if(!data)$('.wbHelp').textContent='Nie udało się pobrać arkusza. Sprawdź połączenie i otwórz go ponownie.'};
  document.head.append(loader);
 };

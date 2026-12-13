@@ -26,3 +26,14 @@ body:has(#exDialog[open]){overflow:hidden}
 .exArchive a{background:#fff;border-radius:8px;line-height:1.55}
 .exArchive [hidden],.exArchive[hidden]{display:none!important}
 .exBox button:disabled{opacity:.55}
+#sheetlist .examTopic{padding:15px 16px 8px;min-width:0;background:#fff}
+#sheetlist .examTopic[hidden]{display:none!important}
+#sheetlist .examTopic+.examTopic{border-top:1px solid #ded5ea}
+#sheetlist .examTopic label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;color:#3b2759;font-size:17px}
+#sheetlist .examTopic small{font-size:13px;font-weight:500;color:#624a7d}
+#sheetlist .examTopic select{grid-column:1/-1;width:100%;min-width:0;border:1px solid #c9badd;border-radius:10px;padding:10px;color:#43296e;background:#f7f4fb;font:600 16px system-ui;cursor:pointer;opacity:1}
+#sheetlist .examTopic select:disabled{appearance:none;cursor:default;-webkit-text-fill-color:#43296e}
+#sheetlist .examTopic .pc-row:not([hidden]){flex-wrap:wrap}
+#sheetlist .examTopic .pc-row a{padding:9px 0!important;flex:1 1 155px}
+#sheetlist .examTopic .pc-row .pc-pdf{padding:9px 0 9px 8px!important}
+#sheetlist .examTopic .pc-row a strong{font-size:15px;color:#583b82}
